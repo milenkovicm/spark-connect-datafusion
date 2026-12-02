@@ -1,0 +1,98 @@
+{
+  "tests": [
+    {
+      "input": "\nDELETE FROM testcat.ns1.ns2.tbl AS t WITH (`k` = 'v')\nWHERE t.a = 2\n      ",
+      "output": {
+        "failure": "invalid argument: found WITH at 38:42 expected '(', 'WHERE', ';', or end of input"
+      }
+    },
+    {
+      "input": "\nDELETE FROM testcat.ns1.ns2.tbl WITH (`write.split-size` = 10)\nWHERE a = 1\n      ",
+      "output": {
+        "failure": "invalid argument: found WITH at 33:37 expected '.', 'AS', identifier, 'WHERE', ';', or end of input"
+      }
+    },
+    {
+      "input": "DELETE FROM testcat.ns1.ns2.tbl",
+      "output": {
+        "success": {
+          "command": {
+            "delete": {
+              "table": [
+                "testcat",
+                "ns1",
+                "ns2",
+                "tbl"
+              ],
+              "tableAlias": null,
+              "condition": null
+            },
+            "planId": null
+          }
+        }
+      }
+    },
+    {
+      "input": "DELETE FROM testcat.ns1.ns2.tbl AS t WHERE t.a = 2",
+      "output": {
+        "success": {
+          "command": {
+            "delete": {
+              "table": [
+                "testcat",
+                "ns1",
+                "ns2",
+                "tbl"
+              ],
+              "tableAlias": "t",
+              "condition": {
+                "expr": {
+                  "unresolvedFunction": {
+                    "functionName": [
+                      "=="
+                    ],
+                    "arguments": [
+                      {
+                        "unresolvedAttribute": {
+                          "name": [
+                            "t",
+                            "a"
+                          ],
+                          "planId": null,
+                          "isMetadataColumn": false
+                        }
+                      },
+                      {
+                        "literal": {
+                          "int32": {
+                            "value": 2
+                          }
+                        }
+                      }
+                    ],
+                    "namedArguments": [],
+                    "isDistinct": false,
+                    "isUserDefinedFunction": false,
+                    "isInternal": null,
+                    "ignoreNulls": null,
+                    "filter": null,
+                    "orderBy": null
+                  }
+                },
+                "source": "t . a = 2 "
+              }
+            },
+            "planId": null
+          }
+        }
+      }
+    },
+    {
+      "input": "DELETE FROM testcat.ns1.ns2.tbl AS t(a,b,c,d) WHERE d = 2",
+      "exception": "\n[COLUMN_ALIASES_NOT_ALLOWED] Column aliases are not allowed in DELETE. SQLSTATE: 42601\n== SQL (line 1, position 1) ==\nDELETE FROM testcat.ns1.ns2.tbl AS t(a,b,c,d) WHERE d = 2\n^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n",
+      "output": {
+        "failure": "invalid argument: column list must not appear in table alias for DELETE"
+      }
+    }
+  ]
+}

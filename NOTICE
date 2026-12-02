@@ -1,0 +1,50 @@
+spark-connect-datafusion
+Licensed under the Apache License, Version 2.0.
+
+This product includes software derived from Sail (https://github.com/lakehq/sail),
+Copyright LakeSail, Inc., licensed under the Apache License, Version 2.0,
+taken at commit 068d6775. The derived files have been modified: streaming, Python/UDF,
+lakehouse, geospatial, variant and tracing support were removed, and code was adapted
+to run on a local DataFusion session without depending on any Sail crate.
+
+Derived modules (Sail crate in parentheses):
+  proto/spark/connect/*.proto, build.rs, data/config   (sail-spark-connect)
+  src/spec/                                            (sail-common)
+  src/sql/parser, src/sql/analyzer, sql-macro/         (sail-sql-parser, sail-sql-analyzer, sail-sql-macro)
+  src/proto/*.rs                                       (sail-spark-connect)
+  src/server.rs, src/executor.rs, src/service/, src/config.rs,
+  src/session.rs, src/error.rs, src/schema.rs          (sail-spark-connect)
+  src/common/                                          (sail-common, sail-common-spark, sail-common-datafusion)
+  src/resolver/formatter.rs, literal.rs, data_type.rs,
+  show.rs (formatting)                                 (sail-plan, sail-common-datafusion, sail-logical-plan)
+  tests/gold_data/                                     (sail)
+
+Derived files and their upstream source (under crates/):
+  build.rs                           sail-spark-connect/build.rs, sail-sql-parser/build.rs
+  src/common/arrow_schema.rs         sail-common-datafusion/src/schema.rs
+  src/common/display.rs              sail-common-datafusion/src/display.rs
+  src/common/error_cause.rs          sail-common-datafusion/src/error.rs
+  src/common/formatter.rs            sail-common-datafusion/src/formatter.rs
+  src/common/items.rs                sail-common-datafusion/src/utils/items.rs
+  src/common/java_float.rs           sail-common-datafusion/src/java_float.rs
+  src/common/mod.rs                  sail-common, sail-common-spark
+  src/config.rs                      sail-spark-connect/src/config.rs
+  src/debug.rs                       sail-spark-connect/src/debug.rs
+  src/error.rs                       sail-spark-connect/src/error.rs
+  src/executor.rs                    sail-spark-connect/src/executor.rs
+  src/proto/data_type_arrow.rs       sail-spark-connect/src/proto/data_type_arrow.rs
+  src/resolver/config.rs             sail-plan/src/config.rs
+  src/resolver/data_type.rs          sail-common-datafusion/src/data_type.rs
+  src/resolver/formatter.rs          sail-plan/src/formatter.rs
+  src/resolver/literal.rs            sail-plan/src/resolver/literal.rs
+  src/resolver/show.rs               sail-logical-plan/src/show_string.rs
+  src/server.rs                      sail-spark-connect/src/server.rs
+  src/service/config_manager.rs      sail-spark-connect/src/service/config_manager.rs
+  src/service/plan_analyzer.rs       sail-spark-connect/src/service/plan_analyzer.rs
+  src/service/plan_executor.rs       sail-spark-connect/src/service/plan_executor.rs
+  src/session.rs                     sail-spark-connect/src/session.rs
+  src/sql/mod.rs                     sail-sql-parser, sail-sql-analyzer
+
+This product also includes the Spark Connect protocol definitions and configuration
+metadata from Apache Spark (https://spark.apache.org/), Copyright The Apache Software
+Foundation, licensed under the Apache License, Version 2.0.

@@ -1,0 +1,15 @@
+[package]
+name = "spark-connect-datafusion-sql-macro"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "Internal proc-macros for the SQL parser of spark-connect-datafusion"
+
+[lib]
+name = "sql_macro"
+proc-macro = true
+
+[dependencies]
+syn = "3.0.3"
+quote = "1.0.45"
+proc-macro2 = "1.0.106"

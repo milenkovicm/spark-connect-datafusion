@@ -1,0 +1,1622 @@
+{
+  "tests": [
+    {
+      "input": "\nstruct<\n  struct:struct<deciMal:DECimal, anotherDecimal:decimAL(5,2)>,\n  MAP:Map<timestamp, varchar(10)>,\n  arrAy:Array<double>,\n  anotherArray:Array<char(9)>>\n    ",
+      "output": {
+        "success": {
+          "struct": {
+            "fields": [
+              {
+                "name": "struct",
+                "dataType": {
+                  "struct": {
+                    "fields": [
+                      {
+                        "name": "deciMal",
+                        "dataType": {
+                          "decimal128": {
+                            "precision": 10,
+                            "scale": 0
+                          }
+                        },
+                        "nullable": true,
+                        "metadata": []
+                      },
+                      {
+                        "name": "anotherDecimal",
+                        "dataType": {
+                          "decimal128": {
+                            "precision": 5,
+                            "scale": 2
+                          }
+                        },
+                        "nullable": true,
+                        "metadata": []
+                      }
+                    ]
+                  }
+                },
+                "nullable": true,
+                "metadata": []
+              },
+              {
+                "name": "MAP",
+                "dataType": {
+                  "map": {
+                    "keyType": {
+                      "timestamp": {
+                        "timeUnit": "microsecond",
+                        "timestampType": "configured"
+                      }
+                    },
+                    "valueType": {
+                      "configuredUtf8": {
+                        "utf8Type": {
+                          "varChar": {
+                            "length": 10
+                          }
+                        }
+                      }
+                    },
+                    "valueTypeNullable": true,
+                    "keysSorted": false
+                  }
+                },
+                "nullable": true,
+                "metadata": []
+              },
+              {
+                "name": "arrAy",
+                "dataType": {
+                  "list": {
+                    "dataType": "float64",
+                    "nullable": true
+                  }
+                },
+                "nullable": true,
+                "metadata": []
+              },
+              {
+                "name": "anotherArray",
+                "dataType": {
+                  "list": {
+                    "dataType": {
+                      "configuredUtf8": {
+                        "utf8Type": {
+                          "char": {
+                            "length": 9
+                          }
+                        }
+                      }
+                    },
+                    "nullable": true
+                  }
+                },
+                "nullable": true,
+                "metadata": []
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "input": "\"timestamp_ltz(7)\"",
+      "exception": "\n[PARSE_SYNTAX_ERROR] Syntax error at or near '\"timestamp_ltz(7)\"'. SQLSTATE: 42601 (line 1, pos 0)\n\n== SQL ==\n\"timestamp_ltz(7)\"\n^^^\n",
+      "output": {
+        "failure": "parse error: error in SQL parser: found \"timestamp_ltz(7)\" at 7:25 expected identifier, or '>'"
+      }
+    },
+    {
+      "input": "\"timestamp_ltz(8)\"",
+      "exception": "\n[PARSE_SYNTAX_ERROR] Syntax error at or near '\"timestamp_ltz(8)\"'. SQLSTATE: 42601 (line 1, pos 0)\n\n== SQL ==\n\"timestamp_ltz(8)\"\n^^^\n",
+      "output": {
+        "failure": "parse error: error in SQL parser: found \"timestamp_ltz(8)\" at 7:25 expected identifier, or '>'"
+      }
+    },
+    {
+      "input": "\"timestamp_ltz(9)\"",
+      "exception": "\n[PARSE_SYNTAX_ERROR] Syntax error at or near '\"timestamp_ltz(9)\"'. SQLSTATE: 42601 (line 1, pos 0)\n\n== SQL ==\n\"timestamp_ltz(9)\"\n^^^\n",
+      "output": {
+        "failure": "parse error: error in SQL parser: found \"timestamp_ltz(9)\" at 7:25 expected identifier, or '>'"
+      }
+    },
+    {
+      "input": "Array<map<int, tinYint>>",
+      "output": {
+        "success": {
+          "list": {
+            "dataType": {
+              "map": {
+                "keyType": "int32",
+                "valueType": "int8",
+                "valueTypeNullable": true,
+                "keysSorted": false
+              }
+            },
+            "nullable": true
+          }
+        }
+      }
+    },
+    {
+      "input": "BINARY",
+      "output": {
+        "success": "configuredBinary"
+      }
+    },
+    {
+      "input": "BooLean",
+      "output": {
+        "success": "boolean"
+      }
+    },
+    {
+      "input": "CHAR(2147483647)",
+      "output": {
+        "success": {
+          "configuredUtf8": {
+            "utf8Type": {
+              "char": {
+                "length": 2147483647
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "input": "CHAR(2147483648)",
+      "exception": "[DATATYPE_PARAMETER_VALUE_OUT_OF_RANGE] The length value 2147483648 of the CHAR data type is out of the range of a 32-bit integer. SQLSTATE: 22003",
+      "output": {
+        "success": {
+          "configuredUtf8": {
+            "utf8Type": {
+              "char": {
+                "length": 2147483648
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "input": "CHAR(2147483648) COLLATE UTF8_BINARY",
+      "exception": "[DATATYPE_PARAMETER_VALUE_OUT_OF_RANGE] The length value 2147483648 of the CHAR data type is out of the range of a 32-bit integer. SQLSTATE: 22003",
+      "output": {
+        "failure": "parse error: error in SQL parser: found ( at 11:12 expected ':', or data type"
+      }
+    },
+    {
+      "input": "ChaR(5)",
+      "output": {
+        "success": {
+          "configuredUtf8": {
+            "utf8Type": {
+              "char": {
+                "length": 5
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "input": "ChaRacter(5)",
+      "output": {
+        "success": {
+          "configuredUtf8": {
+            "utf8Type": {
+              "char": {
+                "length": 5
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "input": "DATE",
+      "output": {
+        "success": "date32"
+      }
+    },
+    {
+      "input": "DECIMAL(10, 2147483648)",
+      "exception": "[DATATYPE_PARAMETER_VALUE_OUT_OF_RANGE] The scale value 2147483648 of the DECIMAL data type is out of the range of a 32-bit integer. SQLSTATE: 22003",
+      "output": {
+        "failure": "parse error: error in SQL parser: found ( at 14:15 expected ':', or data type"
+      }
+    },
+    {
+      "input": "DECIMAL(2147483648)",
+      "exception": "[DECIMAL_PRECISION_EXCEEDS_MAX_PRECISION] Decimal precision 2147483648 exceeds max precision 38. SQLSTATE: 22003",
+      "output": {
+        "failure": "parse error: error in SQL parser: found ( at 14:15 expected ':', or data type"
+      }
+    },
+    {
+      "input": "DECIMAL(2147483648, 2)",
+      "exception": "[DECIMAL_PRECISION_EXCEEDS_MAX_PRECISION] Decimal precision 2147483648 exceeds max precision 38. SQLSTATE: 22003",
+      "output": {
+        "failure": "parse error: error in SQL parser: found ( at 14:15 expected ':', or data type"
+      }
+    },
+    {
+      "input": "Dec(10, 5)",
+      "output": {
+        "success": {
+          "decimal128": {
+            "precision": 10,
+            "scale": 5
+          }
+        }
+      }
+    },
+    {
+      "input": "FOO(2147483648)",
+      "exception": "\n[UNSUPPORTED_DATATYPE] Unsupported data type \"FOO(2147483648)\". SQLSTATE: 0A000 (line 1, pos 0)\n\n== SQL ==\nFOO(2147483648)\n^^^\n",
+      "output": {
+        "failure": "parse error: error in SQL parser: found ( at 10:11 expected ':', or data type"
+      }
+    },
+    {
+      "input": "GEOGRAPHY(2147483648)",
+      "exception": "[ST_INVALID_SRID_VALUE] Invalid or unsupported SRID (spatial reference identifier) value: 2147483648. SQLSTATE: 22023",
+      "output": {
+        "success": {
+          "geography": {
+            "srid": -2147483648,
+            "algorithm": "spherical"
+          }
+        }
+      }
+    },
+    {
+      "input": "GEOMETRY(2147483648)",
+      "exception": "[ST_INVALID_SRID_VALUE] Invalid or unsupported SRID (spatial reference identifier) value: 2147483648. SQLSTATE: 22023",
+      "output": {
+        "success": {
+          "geometry": {
+            "srid": -2147483648
+          }
+        }
+      }
+    },
+    {
+      "input": "INT",
+      "output": {
+        "success": "int32"
+      }
+    },
+    {
+      "input": "INTEGER",
+      "output": {
+        "success": "int32"
+      }
+    },
+    {
+      "input": "INTERVAL YEAR TO MONTH",
+      "output": {
+        "success": {
+          "interval": {
+            "intervalUnit": "yearMonth",
+            "startField": "year",
+            "endField": "month"
+          }
+        }
+      }
+    },
+    {
+      "input": "MAP<int, STRING>",
+      "output": {
+        "success": {
+          "map": {
+            "keyType": "int32",
+            "valueType": {
+              "configuredUtf8": {
+                "utf8Type": "configured"
+              }
+            },
+            "valueTypeNullable": true,
+            "keysSorted": false
+          }
+        }
+      }
+    },
+    {
+      "input": "MAP<int, struct<varchar:string>>",
+      "output": {
+        "success": {
+          "map": {
+            "keyType": "int32",
+            "valueType": {
+              "struct": {
+                "fields": [
+                  {
+                    "name": "varchar",
+                    "dataType": {
+                      "configuredUtf8": {
+                        "utf8Type": "configured"
+                      }
+                    },
+                    "nullable": true,
+                    "metadata": []
+                  }
+                ]
+              }
+            },
+            "valueTypeNullable": true,
+            "keysSorted": false
+          }
+        }
+      }
+    },
+    {
+      "input": "MAp<int, ARRAY<double>>",
+      "output": {
+        "success": {
+          "map": {
+            "keyType": "int32",
+            "valueType": {
+              "list": {
+                "dataType": "float64",
+                "nullable": true
+              }
+            },
+            "valueTypeNullable": true,
+            "keysSorted": false
+          }
+        }
+      }
+    },
+    {
+      "input": "Struct<TABLE: string, DATE:boolean>",
+      "output": {
+        "success": {
+          "struct": {
+            "fields": [
+              {
+                "name": "TABLE",
+                "dataType": {
+                  "configuredUtf8": {
+                    "utf8Type": "configured"
+                  }
+                },
+                "nullable": true,
+                "metadata": []
+              },
+              {
+                "name": "DATE",
+                "dataType": "boolean",
+                "nullable": true,
+                "metadata": []
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "input": "Struct<int: int, timestamp:timestamp>",
+      "output": {
+        "success": {
+          "struct": {
+            "fields": [
+              {
+                "name": "int",
+                "dataType": "int32",
+                "nullable": true,
+                "metadata": []
+              },
+              {
+                "name": "timestamp",
+                "dataType": {
+                  "timestamp": {
+                    "timeUnit": "microsecond",
+                    "timestampType": "configured"
+                  }
+                },
+                "nullable": true,
+                "metadata": []
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "input": "Struct<x: INT, y: STRING COMMENT 'test'>",
+      "output": {
+        "success": {
+          "struct": {
+            "fields": [
+              {
+                "name": "x",
+                "dataType": "int32",
+                "nullable": true,
+                "metadata": []
+              },
+              {
+                "name": "y",
+                "dataType": {
+                  "configuredUtf8": {
+                    "utf8Type": "configured"
+                  }
+                },
+                "nullable": true,
+                "metadata": [
+                  [
+                    "comment",
+                    "test"
+                  ]
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "input": "TIME(2147483648)",
+      "exception": "[UNSUPPORTED_TIME_PRECISION] The seconds precision 2147483648 of the TIME data type is out of the supported range [0, 9]. SQLSTATE: 0A001",
+      "output": {
+        "failure": "parse error: error in SQL parser: found ( at 11:12 expected ':', or data type"
+      }
+    },
+    {
+      "input": "TIME(6)",
+      "output": {
+        "success": {
+          "time64": {
+            "timeUnit": "microsecond"
+          }
+        }
+      }
+    },
+    {
+      "input": "TIME(6) WITHOUT TIME ZONE",
+      "output": {
+        "failure": "parse error: error in SQL parser: found ( at 11:12 expected ':', or data type"
+      }
+    },
+    {
+      "input": "TIME(8)",
+      "output": {
+        "failure": "parse error: error in SQL parser: found ( at 11:12 expected ':', or data type"
+      }
+    },
+    {
+      "input": "TIME(9) WITHOUT TIME ZONE",
+      "output": {
+        "failure": "parse error: error in SQL parser: found ( at 11:12 expected ':', or data type"
+      }
+    },
+    {
+      "input": "TIMESTAMP WITH LOCAL TIME ZONE",
+      "output": {
+        "success": {
+          "timestamp": {
+            "timeUnit": "microsecond",
+            "timestampType": "withLocalTimeZone"
+          }
+        }
+      }
+    },
+    {
+      "input": "TIMESTAMP WITHOUT TIME ZONE",
+      "output": {
+        "success": {
+          "timestamp": {
+            "timeUnit": "microsecond",
+            "timestampType": "withoutTimeZone"
+          }
+        }
+      }
+    },
+    {
+      "input": "TIMESTAMP(10) WITH LOCAL TIME ZONE",
+      "exception": "[INVALID_TIMESTAMP_PRECISION] The seconds precision 10 of TIMESTAMP_LTZ is invalid. Expected an integer in [7, 9] for nanosecond precision; use precision 6 or parameterless TIMESTAMP_LTZ for the standard microsecond type. SQLSTATE: 22023",
+      "output": {
+        "failure": "parse error: error in SQL parser: found ( at 16:17 expected ':', or data type"
+      }
+    },
+    {
+      "input": "TIMESTAMP(6) WITH LOCAL TIME ZONE",
+      "output": {
+        "success": {
+          "timestamp": {
+            "timeUnit": "microsecond",
+            "timestampType": "withLocalTimeZone"
+          }
+        }
+      }
+    },
+    {
+      "input": "TIMESTAMP(6) WITHOUT TIME ZONE",
+      "output": {
+        "success": {
+          "timestamp": {
+            "timeUnit": "microsecond",
+            "timestampType": "withoutTimeZone"
+          }
+        }
+      }
+    },
+    {
+      "input": "TIMESTAMP(7) WITH LOCAL TIME ZONE",
+      "output": {
+        "failure": "parse error: error in SQL parser: found ( at 16:17 expected ':', or data type"
+      }
+    },
+    {
+      "input": "TIMESTAMP(7) WITHOUT TIME ZONE",
+      "output": {
+        "failure": "parse error: error in SQL parser: found ( at 16:17 expected ':', or data type"
+      }
+    },
+    {
+      "input": "TIMESTAMP(8) WITH LOCAL TIME ZONE",
+      "output": {
+        "failure": "parse error: error in SQL parser: found ( at 16:17 expected ':', or data type"
+      }
+    },
+    {
+      "input": "TIMESTAMP(8) WITHOUT TIME ZONE",
+      "output": {
+        "failure": "parse error: error in SQL parser: found ( at 16:17 expected ':', or data type"
+      }
+    },
+    {
+      "input": "TIMESTAMP(9)",
+      "exception": "[FEATURE_NOT_ENABLED] The feature Nanosecond-precision timestamp types is not enabled. Consider setting the config spark.sql.timestampNanosTypes.enabled to true to enable this capability. SQLSTATE: 56038",
+      "output": {
+        "success": {
+          "timestamp": {
+            "timeUnit": "nanosecond",
+            "timestampType": "configured"
+          }
+        }
+      }
+    },
+    {
+      "input": "TIMESTAMP(9) WITH LOCAL TIME ZONE",
+      "exception": "[FEATURE_NOT_ENABLED] The feature Nanosecond-precision timestamp types is not enabled. Consider setting the config spark.sql.timestampNanosTypes.enabled to true to enable this capability. SQLSTATE: 56038",
+      "output": {
+        "success": {
+          "timestamp": {
+            "timeUnit": "nanosecond",
+            "timestampType": "withLocalTimeZone"
+          }
+        }
+      }
+    },
+    {
+      "input": "TIMESTAMP(9) WITHOUT TIME ZONE",
+      "output": {
+        "success": {
+          "timestamp": {
+            "timeUnit": "nanosecond",
+            "timestampType": "withoutTimeZone"
+          }
+        }
+      }
+    },
+    {
+      "input": "TIMESTAMP_LTZ",
+      "output": {
+        "success": {
+          "timestamp": {
+            "timeUnit": "microsecond",
+            "timestampType": "withLocalTimeZone"
+          }
+        }
+      }
+    },
+    {
+      "input": "TIMESTAMP_LTZ(-100)",
+      "exception": "\n[PARSE_SYNTAX_ERROR] Syntax error at or near '-'. SQLSTATE: 42601 (line 1, pos 14)\n\n== SQL ==\nTIMESTAMP_LTZ(-100)\n--------------^^^\n",
+      "output": {
+        "failure": "parse error: error in SQL parser: found ( at 20:21 expected ':', or data type"
+      }
+    },
+    {
+      "input": "TIMESTAMP_LTZ(0)",
+      "exception": "[INVALID_TIMESTAMP_PRECISION] The seconds precision 0 of TIMESTAMP_LTZ is invalid. Expected an integer in [7, 9] for nanosecond precision; use precision 6 or parameterless TIMESTAMP_LTZ for the standard microsecond type. SQLSTATE: 22023",
+      "output": {
+        "success": {
+          "timestamp": {
+            "timeUnit": "second",
+            "timestampType": "withLocalTimeZone"
+          }
+        }
+      }
+    },
+    {
+      "input": "TIMESTAMP_LTZ(1)",
+      "exception": "[INVALID_TIMESTAMP_PRECISION] The seconds precision 1 of TIMESTAMP_LTZ is invalid. Expected an integer in [7, 9] for nanosecond precision; use precision 6 or parameterless TIMESTAMP_LTZ for the standard microsecond type. SQLSTATE: 22023",
+      "output": {
+        "failure": "parse error: error in SQL parser: found ( at 20:21 expected ':', or data type"
+      }
+    },
+    {
+      "input": "TIMESTAMP_LTZ(10)",
+      "exception": "[INVALID_TIMESTAMP_PRECISION] The seconds precision 10 of TIMESTAMP_LTZ is invalid. Expected an integer in [7, 9] for nanosecond precision; use precision 6 or parameterless TIMESTAMP_LTZ for the standard microsecond type. SQLSTATE: 22023",
+      "output": {
+        "failure": "parse error: error in SQL parser: found ( at 20:21 expected ':', or data type"
+      }
+    },
+    {
+      "input": "TIMESTAMP_LTZ(5)",
+      "exception": "[INVALID_TIMESTAMP_PRECISION] The seconds precision 5 of TIMESTAMP_LTZ is invalid. Expected an integer in [7, 9] for nanosecond precision; use precision 6 or parameterless TIMESTAMP_LTZ for the standard microsecond type. SQLSTATE: 22023",
+      "output": {
+        "failure": "parse error: error in SQL parser: found ( at 20:21 expected ':', or data type"
+      }
+    },
+    {
+      "input": "TIMESTAMP_LTZ(6)",
+      "output": {
+        "success": {
+          "timestamp": {
+            "timeUnit": "microsecond",
+            "timestampType": "withLocalTimeZone"
+          }
+        }
+      }
+    },
+    {
+      "input": "TIMESTAMP_LTZ(7)",
+      "output": {
+        "failure": "parse error: error in SQL parser: found ( at 20:21 expected ':', or data type"
+      }
+    },
+    {
+      "input": "TIMESTAMP_LTZ(8)",
+      "output": {
+        "failure": "parse error: error in SQL parser: found ( at 20:21 expected ':', or data type"
+      }
+    },
+    {
+      "input": "TIMESTAMP_LTZ(9)",
+      "output": {
+        "success": {
+          "timestamp": {
+            "timeUnit": "nanosecond",
+            "timestampType": "withLocalTimeZone"
+          }
+        }
+      }
+    },
+    {
+      "input": "TIMESTAMP_LTZ(99)",
+      "exception": "[INVALID_TIMESTAMP_PRECISION] The seconds precision 99 of TIMESTAMP_LTZ is invalid. Expected an integer in [7, 9] for nanosecond precision; use precision 6 or parameterless TIMESTAMP_LTZ for the standard microsecond type. SQLSTATE: 22023",
+      "output": {
+        "failure": "parse error: error in SQL parser: found ( at 20:21 expected ':', or data type"
+      }
+    },
+    {
+      "input": "TIMESTAMP_NTZ",
+      "output": {
+        "success": {
+          "timestamp": {
+            "timeUnit": "microsecond",
+            "timestampType": "withoutTimeZone"
+          }
+        }
+      }
+    },
+    {
+      "input": "TIMESTAMP_NTZ(-1)",
+      "exception": "\n[PARSE_SYNTAX_ERROR] Syntax error at or near '-'. SQLSTATE: 42601 (line 1, pos 14)\n\n== SQL ==\nTIMESTAMP_NTZ(-1)\n--------------^^^\n",
+      "output": {
+        "failure": "parse error: error in SQL parser: found ( at 20:21 expected ':', or data type"
+      }
+    },
+    {
+      "input": "TIMESTAMP_NTZ(0)",
+      "exception": "[INVALID_TIMESTAMP_PRECISION] The seconds precision 0 of TIMESTAMP_NTZ is invalid. Expected an integer in [7, 9] for nanosecond precision; use precision 6 or parameterless TIMESTAMP_NTZ for the standard microsecond type. SQLSTATE: 22023",
+      "output": {
+        "success": {
+          "timestamp": {
+            "timeUnit": "second",
+            "timestampType": "withoutTimeZone"
+          }
+        }
+      }
+    },
+    {
+      "input": "TIMESTAMP_NTZ(1)",
+      "exception": "[INVALID_TIMESTAMP_PRECISION] The seconds precision 1 of TIMESTAMP_NTZ is invalid. Expected an integer in [7, 9] for nanosecond precision; use precision 6 or parameterless TIMESTAMP_NTZ for the standard microsecond type. SQLSTATE: 22023",
+      "output": {
+        "failure": "parse error: error in SQL parser: found ( at 20:21 expected ':', or data type"
+      }
+    },
+    {
+      "input": "TIMESTAMP_NTZ(10)",
+      "exception": "[INVALID_TIMESTAMP_PRECISION] The seconds precision 10 of TIMESTAMP_NTZ is invalid. Expected an integer in [7, 9] for nanosecond precision; use precision 6 or parameterless TIMESTAMP_NTZ for the standard microsecond type. SQLSTATE: 22023",
+      "output": {
+        "failure": "parse error: error in SQL parser: found ( at 20:21 expected ':', or data type"
+      }
+    },
+    {
+      "input": "TIMESTAMP_NTZ(5)",
+      "exception": "[INVALID_TIMESTAMP_PRECISION] The seconds precision 5 of TIMESTAMP_NTZ is invalid. Expected an integer in [7, 9] for nanosecond precision; use precision 6 or parameterless TIMESTAMP_NTZ for the standard microsecond type. SQLSTATE: 22023",
+      "output": {
+        "failure": "parse error: error in SQL parser: found ( at 20:21 expected ':', or data type"
+      }
+    },
+    {
+      "input": "TIMESTAMP_NTZ(6)",
+      "output": {
+        "success": {
+          "timestamp": {
+            "timeUnit": "microsecond",
+            "timestampType": "withoutTimeZone"
+          }
+        }
+      }
+    },
+    {
+      "input": "TIMESTAMP_NTZ(7)",
+      "output": {
+        "failure": "parse error: error in SQL parser: found ( at 20:21 expected ':', or data type"
+      }
+    },
+    {
+      "input": "TIMESTAMP_NTZ(8)",
+      "output": {
+        "failure": "parse error: error in SQL parser: found ( at 20:21 expected ':', or data type"
+      }
+    },
+    {
+      "input": "TIMESTAMP_NTZ(9)",
+      "output": {
+        "success": {
+          "timestamp": {
+            "timeUnit": "nanosecond",
+            "timestampType": "withoutTimeZone"
+          }
+        }
+      }
+    },
+    {
+      "input": "TIMESTAMP_NTZ(99)",
+      "exception": "[INVALID_TIMESTAMP_PRECISION] The seconds precision 99 of TIMESTAMP_NTZ is invalid. Expected an integer in [7, 9] for nanosecond precision; use precision 6 or parameterless TIMESTAMP_NTZ for the standard microsecond type. SQLSTATE: 22023",
+      "output": {
+        "failure": "parse error: error in SQL parser: found ( at 20:21 expected ':', or data type"
+      }
+    },
+    {
+      "input": "TIMESTAMP_NTZ(99999999999)",
+      "exception": "[INVALID_TIMESTAMP_PRECISION] The seconds precision 99999999999 of TIMESTAMP_NTZ is invalid. Expected an integer in [7, 9] for nanosecond precision; use precision 6 or parameterless TIMESTAMP_NTZ for the standard microsecond type. SQLSTATE: 22023",
+      "output": {
+        "failure": "parse error: error in SQL parser: found ( at 20:21 expected ':', or data type"
+      }
+    },
+    {
+      "input": "TimE",
+      "output": {
+        "success": {
+          "time64": {
+            "timeUnit": "microsecond"
+          }
+        }
+      }
+    },
+    {
+      "input": "TimE WiTHOUT TiME ZoNE",
+      "output": {
+        "failure": "parse error: error in SQL parser: found WiTHOUT at 12:19 expected ':', or data type"
+      }
+    },
+    {
+      "input": "Timestamp_Ntz(9)",
+      "output": {
+        "success": {
+          "timestamp": {
+            "timeUnit": "nanosecond",
+            "timestampType": "withoutTimeZone"
+          }
+        }
+      }
+    },
+    {
+      "input": "VARCHAR(2147483648)",
+      "exception": "[DATATYPE_PARAMETER_VALUE_OUT_OF_RANGE] The length value 2147483648 of the VARCHAR data type is out of the range of a 32-bit integer. SQLSTATE: 22003",
+      "output": {
+        "success": {
+          "configuredUtf8": {
+            "utf8Type": {
+              "varChar": {
+                "length": 2147483648
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "input": "VARCHAR(2147483648) COLLATE UTF8_BINARY",
+      "exception": "[DATATYPE_PARAMETER_VALUE_OUT_OF_RANGE] The length value 2147483648 of the VARCHAR data type is out of the range of a 32-bit integer. SQLSTATE: 22003",
+      "output": {
+        "failure": "parse error: error in SQL parser: found ( at 14:15 expected ':', or data type"
+      }
+    },
+    {
+      "input": "array<doublE>",
+      "output": {
+        "success": {
+          "list": {
+            "dataType": "float64",
+            "nullable": true
+          }
+        }
+      }
+    },
+    {
+      "input": "array<struct<tinYint:tinyint>>",
+      "output": {
+        "success": {
+          "list": {
+            "dataType": {
+              "struct": {
+                "fields": [
+                  {
+                    "name": "tinYint",
+                    "dataType": "int8",
+                    "nullable": true,
+                    "metadata": []
+                  }
+                ]
+              }
+            },
+            "nullable": true
+          }
+        }
+      }
+    },
+    {
+      "input": "bigint",
+      "output": {
+        "success": "int64"
+      }
+    },
+    {
+      "input": "c TIMESTAMP(7)",
+      "exception": "\n[PARSE_SYNTAX_ERROR] Syntax error at or near 'TIMESTAMP'. SQLSTATE: 42601 (line 1, pos 2)\n\n== SQL ==\nc TIMESTAMP(7)\n--^^^\n",
+      "output": {
+        "failure": "parse error: invalid argument: timestamp precision"
+      }
+    },
+    {
+      "input": "c TIMESTAMP(7) WITH LOCAL TIME ZONE",
+      "exception": "\n[PARSE_SYNTAX_ERROR] Syntax error at or near 'TIMESTAMP'. SQLSTATE: 42601 (line 1, pos 2)\n\n== SQL ==\nc TIMESTAMP(7) WITH LOCAL TIME ZONE\n--^^^\n",
+      "output": {
+        "failure": "parse error: invalid argument: timestamp precision"
+      }
+    },
+    {
+      "input": "c TIMESTAMP(7) WITHOUT TIME ZONE",
+      "exception": "\n[PARSE_SYNTAX_ERROR] Syntax error at or near 'TIMESTAMP'. SQLSTATE: 42601 (line 1, pos 2)\n\n== SQL ==\nc TIMESTAMP(7) WITHOUT TIME ZONE\n--^^^\n",
+      "output": {
+        "failure": "parse error: invalid argument: timestamp precision"
+      }
+    },
+    {
+      "input": "c TIMESTAMP(8)",
+      "exception": "\n[PARSE_SYNTAX_ERROR] Syntax error at or near 'TIMESTAMP'. SQLSTATE: 42601 (line 1, pos 2)\n\n== SQL ==\nc TIMESTAMP(8)\n--^^^\n",
+      "output": {
+        "failure": "parse error: invalid argument: timestamp precision"
+      }
+    },
+    {
+      "input": "c TIMESTAMP(8) WITH LOCAL TIME ZONE",
+      "exception": "\n[PARSE_SYNTAX_ERROR] Syntax error at or near 'TIMESTAMP'. SQLSTATE: 42601 (line 1, pos 2)\n\n== SQL ==\nc TIMESTAMP(8) WITH LOCAL TIME ZONE\n--^^^\n",
+      "output": {
+        "failure": "parse error: invalid argument: timestamp precision"
+      }
+    },
+    {
+      "input": "c TIMESTAMP(8) WITHOUT TIME ZONE",
+      "exception": "\n[PARSE_SYNTAX_ERROR] Syntax error at or near 'TIMESTAMP'. SQLSTATE: 42601 (line 1, pos 2)\n\n== SQL ==\nc TIMESTAMP(8) WITHOUT TIME ZONE\n--^^^\n",
+      "output": {
+        "failure": "parse error: invalid argument: timestamp precision"
+      }
+    },
+    {
+      "input": "c TIMESTAMP(9)",
+      "exception": "\n[PARSE_SYNTAX_ERROR] Syntax error at or near 'TIMESTAMP'. SQLSTATE: 42601 (line 1, pos 2)\n\n== SQL ==\nc TIMESTAMP(9)\n--^^^\n",
+      "output": {
+        "success": {
+          "struct": {
+            "fields": [
+              {
+                "name": "c",
+                "dataType": {
+                  "timestamp": {
+                    "timeUnit": "nanosecond",
+                    "timestampType": "configured"
+                  }
+                },
+                "nullable": true,
+                "metadata": []
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "input": "c TIMESTAMP(9) WITH LOCAL TIME ZONE",
+      "exception": "\n[PARSE_SYNTAX_ERROR] Syntax error at or near 'TIMESTAMP'. SQLSTATE: 42601 (line 1, pos 2)\n\n== SQL ==\nc TIMESTAMP(9) WITH LOCAL TIME ZONE\n--^^^\n",
+      "output": {
+        "success": {
+          "struct": {
+            "fields": [
+              {
+                "name": "c",
+                "dataType": {
+                  "timestamp": {
+                    "timeUnit": "nanosecond",
+                    "timestampType": "withLocalTimeZone"
+                  }
+                },
+                "nullable": true,
+                "metadata": []
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "input": "c TIMESTAMP(9) WITHOUT TIME ZONE",
+      "exception": "\n[PARSE_SYNTAX_ERROR] Syntax error at or near 'TIMESTAMP'. SQLSTATE: 42601 (line 1, pos 2)\n\n== SQL ==\nc TIMESTAMP(9) WITHOUT TIME ZONE\n--^^^\n",
+      "output": {
+        "success": {
+          "struct": {
+            "fields": [
+              {
+                "name": "c",
+                "dataType": {
+                  "timestamp": {
+                    "timeUnit": "nanosecond",
+                    "timestampType": "withoutTimeZone"
+                  }
+                },
+                "nullable": true,
+                "metadata": []
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "input": "c TIMESTAMP_LTZ(6)",
+      "exception": "\n[PARSE_SYNTAX_ERROR] Syntax error at or near 'TIMESTAMP_LTZ'. SQLSTATE: 42601 (line 1, pos 2)\n\n== SQL ==\nc TIMESTAMP_LTZ(6)\n--^^^\n",
+      "output": {
+        "success": {
+          "struct": {
+            "fields": [
+              {
+                "name": "c",
+                "dataType": {
+                  "timestamp": {
+                    "timeUnit": "microsecond",
+                    "timestampType": "withLocalTimeZone"
+                  }
+                },
+                "nullable": true,
+                "metadata": []
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "input": "c TIMESTAMP_LTZ(7)",
+      "exception": "\n[PARSE_SYNTAX_ERROR] Syntax error at or near 'TIMESTAMP_LTZ'. SQLSTATE: 42601 (line 1, pos 2)\n\n== SQL ==\nc TIMESTAMP_LTZ(7)\n--^^^\n",
+      "output": {
+        "failure": "parse error: invalid argument: timestamp precision"
+      }
+    },
+    {
+      "input": "c TIMESTAMP_LTZ(8)",
+      "exception": "\n[PARSE_SYNTAX_ERROR] Syntax error at or near 'TIMESTAMP_LTZ'. SQLSTATE: 42601 (line 1, pos 2)\n\n== SQL ==\nc TIMESTAMP_LTZ(8)\n--^^^\n",
+      "output": {
+        "failure": "parse error: invalid argument: timestamp precision"
+      }
+    },
+    {
+      "input": "c TIMESTAMP_LTZ(9)",
+      "exception": "\n[PARSE_SYNTAX_ERROR] Syntax error at or near 'TIMESTAMP_LTZ'. SQLSTATE: 42601 (line 1, pos 2)\n\n== SQL ==\nc TIMESTAMP_LTZ(9)\n--^^^\n",
+      "output": {
+        "success": {
+          "struct": {
+            "fields": [
+              {
+                "name": "c",
+                "dataType": {
+                  "timestamp": {
+                    "timeUnit": "nanosecond",
+                    "timestampType": "withLocalTimeZone"
+                  }
+                },
+                "nullable": true,
+                "metadata": []
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "input": "c TIMESTAMP_NTZ(6)",
+      "exception": "\n[PARSE_SYNTAX_ERROR] Syntax error at or near 'TIMESTAMP_NTZ'. SQLSTATE: 42601 (line 1, pos 2)\n\n== SQL ==\nc TIMESTAMP_NTZ(6)\n--^^^\n",
+      "output": {
+        "success": {
+          "struct": {
+            "fields": [
+              {
+                "name": "c",
+                "dataType": {
+                  "timestamp": {
+                    "timeUnit": "microsecond",
+                    "timestampType": "withoutTimeZone"
+                  }
+                },
+                "nullable": true,
+                "metadata": []
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "input": "c TIMESTAMP_NTZ(7)",
+      "exception": "\n[PARSE_SYNTAX_ERROR] Syntax error at or near 'TIMESTAMP_NTZ'. SQLSTATE: 42601 (line 1, pos 2)\n\n== SQL ==\nc TIMESTAMP_NTZ(7)\n--^^^\n",
+      "output": {
+        "failure": "parse error: invalid argument: timestamp precision"
+      }
+    },
+    {
+      "input": "c TIMESTAMP_NTZ(8)",
+      "exception": "\n[PARSE_SYNTAX_ERROR] Syntax error at or near 'TIMESTAMP_NTZ'. SQLSTATE: 42601 (line 1, pos 2)\n\n== SQL ==\nc TIMESTAMP_NTZ(8)\n--^^^\n",
+      "output": {
+        "failure": "parse error: invalid argument: timestamp precision"
+      }
+    },
+    {
+      "input": "c TIMESTAMP_NTZ(9)",
+      "exception": "\n[PARSE_SYNTAX_ERROR] Syntax error at or near 'TIMESTAMP_NTZ'. SQLSTATE: 42601 (line 1, pos 2)\n\n== SQL ==\nc TIMESTAMP_NTZ(9)\n--^^^\n",
+      "output": {
+        "success": {
+          "struct": {
+            "fields": [
+              {
+                "name": "c",
+                "dataType": {
+                  "timestamp": {
+                    "timeUnit": "nanosecond",
+                    "timestampType": "withoutTimeZone"
+                  }
+                },
+                "nullable": true,
+                "metadata": []
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "input": "cHaR(27)",
+      "output": {
+        "success": {
+          "configuredUtf8": {
+            "utf8Type": {
+              "char": {
+                "length": 27
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "input": "dOUBle",
+      "output": {
+        "success": "float64"
+      }
+    },
+    {
+      "input": "deC",
+      "output": {
+        "success": {
+          "decimal128": {
+            "precision": 10,
+            "scale": 0
+          }
+        }
+      }
+    },
+    {
+      "input": "decimal",
+      "output": {
+        "success": {
+          "decimal128": {
+            "precision": 10,
+            "scale": 0
+          }
+        }
+      }
+    },
+    {
+      "input": "decimal(10, 5)",
+      "output": {
+        "success": {
+          "decimal128": {
+            "precision": 10,
+            "scale": 5
+          }
+        }
+      }
+    },
+    {
+      "input": "float",
+      "output": {
+        "success": "float32"
+      }
+    },
+    {
+      "input": "int",
+      "output": {
+        "success": "int32"
+      }
+    },
+    {
+      "input": "integer",
+      "output": {
+        "success": "int32"
+      }
+    },
+    {
+      "input": "interval",
+      "output": {
+        "success": {
+          "interval": {
+            "intervalUnit": "monthDayNano",
+            "startField": null,
+            "endField": null
+          }
+        }
+      }
+    },
+    {
+      "input": "interval day to second",
+      "output": {
+        "success": {
+          "interval": {
+            "intervalUnit": "dayTime",
+            "startField": "day",
+            "endField": "second"
+          }
+        }
+      }
+    },
+    {
+      "input": "it is not a data type",
+      "exception": "\n[PARSE_SYNTAX_ERROR] Syntax error at or near 'is'. SQLSTATE: 42601 (line 1, pos 3)\n\n== SQL ==\nit is not a data type\n---^^^\n",
+      "output": {
+        "failure": "parse error: error in SQL parser: found is at 10:12 expected ':', or data type"
+      }
+    },
+    {
+      "input": "smallINT",
+      "output": {
+        "success": "int16"
+      }
+    },
+    {
+      "input": "strUCt<>",
+      "output": {
+        "success": {
+          "struct": {
+            "fields": []
+          }
+        }
+      }
+    },
+    {
+      "input": "string",
+      "output": {
+        "success": {
+          "configuredUtf8": {
+            "utf8Type": "configured"
+          }
+        }
+      }
+    },
+    {
+      "input": "struct<`x+y`:int, `!@#$%^&*()`:string, `1_2.345<>:\"`:varchar(20)>",
+      "output": {
+        "success": {
+          "struct": {
+            "fields": [
+              {
+                "name": "x+y",
+                "dataType": "int32",
+                "nullable": true,
+                "metadata": []
+              },
+              {
+                "name": "!@#$%^&*()",
+                "dataType": {
+                  "configuredUtf8": {
+                    "utf8Type": "configured"
+                  }
+                },
+                "nullable": true,
+                "metadata": []
+              },
+              {
+                "name": "1_2.345<>:\"",
+                "dataType": {
+                  "configuredUtf8": {
+                    "utf8Type": {
+                      "varChar": {
+                        "length": 20
+                      }
+                    }
+                  }
+                },
+                "nullable": true,
+                "metadata": []
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "input": "struct<end: long, select: int, from: string>",
+      "output": {
+        "success": {
+          "struct": {
+            "fields": [
+              {
+                "name": "end",
+                "dataType": "int64",
+                "nullable": true,
+                "metadata": []
+              },
+              {
+                "name": "select",
+                "dataType": "int32",
+                "nullable": true,
+                "metadata": []
+              },
+              {
+                "name": "from",
+                "dataType": {
+                  "configuredUtf8": {
+                    "utf8Type": "configured"
+                  }
+                },
+                "nullable": true,
+                "metadata": []
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "input": "struct<intType: int, ts:timestamp>",
+      "output": {
+        "success": {
+          "struct": {
+            "fields": [
+              {
+                "name": "intType",
+                "dataType": "int32",
+                "nullable": true,
+                "metadata": []
+              },
+              {
+                "name": "ts",
+                "dataType": {
+                  "timestamp": {
+                    "timeUnit": "microsecond",
+                    "timestampType": "configured"
+                  }
+                },
+                "nullable": true,
+                "metadata": []
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "input": "struct<x int, y string>",
+      "output": {
+        "success": {
+          "struct": {
+            "fields": [
+              {
+                "name": "x",
+                "dataType": "int32",
+                "nullable": true,
+                "metadata": []
+              },
+              {
+                "name": "y",
+                "dataType": {
+                  "configuredUtf8": {
+                    "utf8Type": "configured"
+                  }
+                },
+                "nullable": true,
+                "metadata": []
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "input": "struct<x+y: int, 1.1:timestamp>",
+      "exception": "\n[PARSE_SYNTAX_ERROR] Syntax error at or near '<'. SQLSTATE: 42601 (line 1, pos 6)\n\n== SQL ==\nstruct<x+y: int, 1.1:timestamp>\n------^^^\n",
+      "output": {
+        "failure": "parse error: error in SQL parser: found < at 13:14 expected ':', or data type"
+      }
+    },
+    {
+      "input": "struct<x: int",
+      "exception": "\n[PARSE_SYNTAX_ERROR] Syntax error at or near '<'. SQLSTATE: 42601 (line 1, pos 6)\n\n== SQL ==\nstruct<x: int\n------^^^\n",
+      "output": {
+        "failure": "parse error: error in SQL parser: found < at 13:14 expected ':', or data type"
+      }
+    },
+    {
+      "input": "time(-1)",
+      "exception": "\n[PARSE_SYNTAX_ERROR] Syntax error at or near '-'. SQLSTATE: 42601 (line 1, pos 5)\n\n== SQL ==\ntime(-1)\n-----^^^\n",
+      "output": {
+        "failure": "parse error: error in SQL parser: found ( at 11:12 expected ':', or data type"
+      }
+    },
+    {
+      "input": "time(-100) WITHOUT TIME ZONE",
+      "exception": "\n[PARSE_SYNTAX_ERROR] Syntax error at or near '-'. SQLSTATE: 42601 (line 1, pos 5)\n\n== SQL ==\ntime(-100) WITHOUT TIME ZONE\n-----^^^\n",
+      "output": {
+        "failure": "parse error: error in SQL parser: found ( at 11:12 expected ':', or data type"
+      }
+    },
+    {
+      "input": "time(0)",
+      "output": {
+        "success": {
+          "time32": {
+            "timeUnit": "second"
+          }
+        }
+      }
+    },
+    {
+      "input": "time(0) WITH TIME ZONE",
+      "exception": "\n[PARSE_SYNTAX_ERROR] Syntax error at or near 'WITH'. SQLSTATE: 42601 (line 1, pos 8)\n\n== SQL ==\ntime(0) WITH TIME ZONE\n--------^^^\n",
+      "output": {
+        "failure": "parse error: error in SQL parser: found ( at 11:12 expected ':', or data type"
+      }
+    },
+    {
+      "input": "time(0) WITHOUT TIMEZONE",
+      "exception": "\n[PARSE_SYNTAX_ERROR] Syntax error at or near 'WITHOUT'. SQLSTATE: 42601 (line 1, pos 8)\n\n== SQL ==\ntime(0) WITHOUT TIMEZONE\n--------^^^\n",
+      "output": {
+        "failure": "parse error: error in SQL parser: found ( at 11:12 expected ':', or data type"
+      }
+    },
+    {
+      "input": "time(0) without time zone",
+      "output": {
+        "failure": "parse error: error in SQL parser: found ( at 11:12 expected ':', or data type"
+      }
+    },
+    {
+      "input": "time(10)",
+      "exception": "[UNSUPPORTED_TIME_PRECISION] The seconds precision 10 of the TIME data type is out of the supported range [0, 9]. SQLSTATE: 0A001",
+      "output": {
+        "failure": "parse error: error in SQL parser: found ( at 11:12 expected ':', or data type"
+      }
+    },
+    {
+      "input": "time(11) without time zone",
+      "exception": "[UNSUPPORTED_TIME_PRECISION] The seconds precision 11 of the TIME data type is out of the supported range [0, 9]. SQLSTATE: 0A001",
+      "output": {
+        "failure": "parse error: error in SQL parser: found ( at 11:12 expected ':', or data type"
+      }
+    },
+    {
+      "input": "time(7)",
+      "output": {
+        "failure": "parse error: error in SQL parser: found ( at 11:12 expected ':', or data type"
+      }
+    },
+    {
+      "input": "time(9)",
+      "output": {
+        "success": {
+          "time64": {
+            "timeUnit": "nanosecond"
+          }
+        }
+      }
+    },
+    {
+      "input": "timestamp",
+      "output": {
+        "success": {
+          "timestamp": {
+            "timeUnit": "microsecond",
+            "timestampType": "configured"
+          }
+        }
+      }
+    },
+    {
+      "input": "timestamp WITH TIME ZONE",
+      "exception": "\n[PARSE_SYNTAX_ERROR] Syntax error at or near 'WITH'. SQLSTATE: 42601 (line 1, pos 10)\n\n== SQL ==\ntimestamp WITH TIME ZONE\n----------^^^\n",
+      "output": {
+        "success": {
+          "timestamp": {
+            "timeUnit": "microsecond",
+            "timestampType": "withLocalTimeZone"
+          }
+        }
+      }
+    },
+    {
+      "input": "timestamp WITHOUT TIMEZONE",
+      "exception": "\n[PARSE_SYNTAX_ERROR] Syntax error at or near 'WITHOUT'. SQLSTATE: 42601 (line 1, pos 10)\n\n== SQL ==\ntimestamp WITHOUT TIMEZONE\n----------^^^\n",
+      "output": {
+        "failure": "parse error: error in SQL parser: found WITHOUT at 17:24 expected ':', or data type"
+      }
+    },
+    {
+      "input": "timestamp with local time zone",
+      "output": {
+        "success": {
+          "timestamp": {
+            "timeUnit": "microsecond",
+            "timestampType": "withLocalTimeZone"
+          }
+        }
+      }
+    },
+    {
+      "input": "timestamp without time zone",
+      "output": {
+        "success": {
+          "timestamp": {
+            "timeUnit": "microsecond",
+            "timestampType": "withoutTimeZone"
+          }
+        }
+      }
+    },
+    {
+      "input": "timestamp(10)",
+      "exception": "[INVALID_TIMESTAMP_PRECISION] The seconds precision 10 of TIMESTAMP_NTZ is invalid. Expected an integer in [7, 9] for nanosecond precision; use precision 6 or parameterless TIMESTAMP_NTZ for the standard microsecond type. SQLSTATE: 22023",
+      "output": {
+        "failure": "parse error: error in SQL parser: found ( at 16:17 expected ':', or data type"
+      }
+    },
+    {
+      "input": "timestamp(6)",
+      "output": {
+        "success": {
+          "timestamp": {
+            "timeUnit": "microsecond",
+            "timestampType": "configured"
+          }
+        }
+      }
+    },
+    {
+      "input": "timestamp(8) with local time zone",
+      "output": {
+        "failure": "parse error: error in SQL parser: found ( at 16:17 expected ':', or data type"
+      }
+    },
+    {
+      "input": "timestamp(8) without time zone",
+      "output": {
+        "failure": "parse error: error in SQL parser: found ( at 16:17 expected ':', or data type"
+      }
+    },
+    {
+      "input": "timestamp(9)",
+      "output": {
+        "success": {
+          "timestamp": {
+            "timeUnit": "nanosecond",
+            "timestampType": "configured"
+          }
+        }
+      }
+    },
+    {
+      "input": "timestamp_ltz",
+      "output": {
+        "success": {
+          "timestamp": {
+            "timeUnit": "microsecond",
+            "timestampType": "withLocalTimeZone"
+          }
+        }
+      }
+    },
+    {
+      "input": "timestamp_ltz(7)",
+      "output": {
+        "failure": "parse error: error in SQL parser: found ( at 20:21 expected ':', or data type"
+      }
+    },
+    {
+      "input": "timestamp_ntz",
+      "output": {
+        "success": {
+          "timestamp": {
+            "timeUnit": "microsecond",
+            "timestampType": "withoutTimeZone"
+          }
+        }
+      }
+    },
+    {
+      "input": "tinYint",
+      "output": {
+        "success": "int8"
+      }
+    },
+    {
+      "input": "unknown",
+      "exception": "\n[UNSUPPORTED_DATATYPE] Unsupported data type \"UNKNOWN\". SQLSTATE: 0A000 (line 1, pos 0)\n\n== SQL ==\nunknown\n^^^\n",
+      "output": {
+        "failure": "parse error: error in SQL parser: found > at 14:15 expected ':', or data type"
+      }
+    },
+    {
+      "input": "unknown(1,2,3)",
+      "exception": "\n[UNSUPPORTED_DATATYPE] Unsupported data type \"UNKNOWN(1,2,3)\". SQLSTATE: 0A000 (line 1, pos 0)\n\n== SQL ==\nunknown(1,2,3)\n^^^\n",
+      "output": {
+        "failure": "parse error: error in SQL parser: found ( at 14:15 expected ':', or data type"
+      }
+    },
+    {
+      "input": "varchAr(20)",
+      "output": {
+        "success": {
+          "configuredUtf8": {
+            "utf8Type": {
+              "varChar": {
+                "length": 20
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "input": "void",
+      "output": {
+        "success": "null"
+      }
+    }
+  ]
+}

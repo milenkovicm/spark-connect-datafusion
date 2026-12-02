@@ -1,0 +1,3830 @@
+{
+ "results": [
+  {
+   "name": "abs",
+   "sql_name": "abs",
+   "status": "resolved",
+   "probe": "abs(1)"
+  },
+  {
+   "name": "acos",
+   "sql_name": "acos",
+   "status": "resolved",
+   "probe": "acos(1)"
+  },
+  {
+   "name": "acosh",
+   "sql_name": "acosh",
+   "status": "resolved",
+   "probe": "acosh(1)"
+  },
+  {
+   "name": "add_months",
+   "sql_name": "add_months",
+   "status": "resolved",
+   "probe": "add_months(DATE'2024-01-01', 1)"
+  },
+  {
+   "name": "aes_decrypt",
+   "sql_name": "aes_decrypt",
+   "status": "missing",
+   "probe": "aes_decrypt(unhex('00'), '0000111122223333')",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `aes_decrypt` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "aes_encrypt",
+   "sql_name": "aes_encrypt",
+   "status": "missing",
+   "probe": "aes_encrypt('a', '0000111122223333')",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `aes_encrypt` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "aggregate",
+   "sql_name": "aggregate",
+   "status": "missing",
+   "probe": "aggregate(array(1), 0, (a, x) -> a + x)",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `aggregate` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "any_value",
+   "sql_name": "any_value",
+   "status": "resolved",
+   "probe": "any_value(1)"
+  },
+  {
+   "name": "approx_count_distinct",
+   "sql_name": "approx_count_distinct",
+   "status": "resolved",
+   "probe": "approx_count_distinct(1)"
+  },
+  {
+   "name": "approx_percentile",
+   "sql_name": "approx_percentile",
+   "status": "resolved",
+   "probe": "approx_percentile(1, 0.5)"
+  },
+  {
+   "name": "array",
+   "sql_name": "array",
+   "status": "resolved",
+   "probe": "array(1)"
+  },
+  {
+   "name": "array_agg",
+   "sql_name": "array_agg",
+   "status": "resolved",
+   "probe": "array_agg(1)"
+  },
+  {
+   "name": "array_append",
+   "sql_name": "array_append",
+   "status": "resolved",
+   "probe": "array_append(array(1), 1)"
+  },
+  {
+   "name": "array_compact",
+   "sql_name": "array_compact",
+   "status": "resolved",
+   "probe": "array_compact(array(1, 2))"
+  },
+  {
+   "name": "array_contains",
+   "sql_name": "array_contains",
+   "status": "resolved",
+   "probe": "array_contains(array(1), 1)"
+  },
+  {
+   "name": "array_distinct",
+   "sql_name": "array_distinct",
+   "status": "resolved",
+   "probe": "array_distinct(array(1, 2))"
+  },
+  {
+   "name": "array_except",
+   "sql_name": "array_except",
+   "status": "resolved",
+   "probe": "array_except(array(1), array(1))"
+  },
+  {
+   "name": "array_insert",
+   "sql_name": "array_insert",
+   "status": "missing",
+   "probe": "array_insert()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `array_insert` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "array_intersect",
+   "sql_name": "array_intersect",
+   "status": "resolved",
+   "probe": "array_intersect(array(1), array(1))"
+  },
+  {
+   "name": "array_join",
+   "sql_name": "array_join",
+   "status": "resolved",
+   "probe": "array_join(array(1), 1)"
+  },
+  {
+   "name": "array_max",
+   "sql_name": "array_max",
+   "status": "resolved",
+   "probe": "array_max(array(1, 2))"
+  },
+  {
+   "name": "array_min",
+   "sql_name": "array_min",
+   "status": "resolved",
+   "probe": "array_min(array(1, 2))"
+  },
+  {
+   "name": "array_position",
+   "sql_name": "array_position",
+   "status": "resolved",
+   "probe": "array_position(array(1), 1)"
+  },
+  {
+   "name": "array_prepend",
+   "sql_name": "array_prepend",
+   "status": "arity",
+   "probe": "array_prepend()",
+   "error": "Failed to coerce arguments to satisfy a call to 'array_prepend' function: coercion from Utf8, Utf8, Utf8 to the signature ArraySignature(element, array) failed. No function matches the given name and argument types 'array_prepend(Utf8, Utf8, Utf8)'. You might need to add explicit type casts."
+  },
+  {
+   "name": "array_remove",
+   "sql_name": "array_remove",
+   "status": "resolved",
+   "probe": "array_remove(array(1), 1)"
+  },
+  {
+   "name": "array_repeat",
+   "sql_name": "array_repeat",
+   "status": "resolved",
+   "probe": "array_repeat(1, 1)"
+  },
+  {
+   "name": "array_size",
+   "sql_name": "array_size",
+   "status": "resolved",
+   "probe": "array_size(array(1, 2))"
+  },
+  {
+   "name": "array_sort",
+   "sql_name": "array_sort",
+   "status": "resolved",
+   "probe": "array_sort(array(2, 1))"
+  },
+  {
+   "name": "array_union",
+   "sql_name": "array_union",
+   "status": "resolved",
+   "probe": "array_union(array(1), array(1))"
+  },
+  {
+   "name": "arrays_overlap",
+   "sql_name": "arrays_overlap",
+   "status": "resolved",
+   "probe": "arrays_overlap(array(1), array(1))"
+  },
+  {
+   "name": "arrays_zip",
+   "sql_name": "arrays_zip",
+   "status": "resolved",
+   "probe": "arrays_zip(array(1, 2))"
+  },
+  {
+   "name": "ascii",
+   "sql_name": "ascii",
+   "status": "resolved",
+   "probe": "ascii(1)"
+  },
+  {
+   "name": "asin",
+   "sql_name": "asin",
+   "status": "resolved",
+   "probe": "asin(1)"
+  },
+  {
+   "name": "asinh",
+   "sql_name": "asinh",
+   "status": "resolved",
+   "probe": "asinh(1)"
+  },
+  {
+   "name": "assert_true",
+   "sql_name": "assert_true",
+   "status": "missing",
+   "probe": "assert_true(true)",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `assert_true` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "atan",
+   "sql_name": "atan",
+   "status": "resolved",
+   "probe": "atan(1)"
+  },
+  {
+   "name": "atan2",
+   "sql_name": "atan2",
+   "status": "resolved",
+   "probe": "atan2(1, 1)"
+  },
+  {
+   "name": "atanh",
+   "sql_name": "atanh",
+   "status": "resolved",
+   "probe": "atanh(1)"
+  },
+  {
+   "name": "avg",
+   "sql_name": "avg",
+   "status": "resolved",
+   "probe": "avg(1)"
+  },
+  {
+   "name": "base64",
+   "sql_name": "base64",
+   "status": "resolved",
+   "probe": "base64('a')"
+  },
+  {
+   "name": "bin",
+   "sql_name": "bin",
+   "status": "resolved",
+   "probe": "bin(1)"
+  },
+  {
+   "name": "bit_and",
+   "sql_name": "bit_and",
+   "status": "resolved",
+   "probe": "bit_and(1)"
+  },
+  {
+   "name": "bit_count",
+   "sql_name": "bit_count",
+   "status": "resolved",
+   "probe": "bit_count(1)"
+  },
+  {
+   "name": "bit_get",
+   "sql_name": "bit_get",
+   "status": "resolved",
+   "probe": "bit_get(1, 1)"
+  },
+  {
+   "name": "bit_length",
+   "sql_name": "bit_length",
+   "status": "resolved",
+   "probe": "bit_length('a')"
+  },
+  {
+   "name": "bit_or",
+   "sql_name": "bit_or",
+   "status": "resolved",
+   "probe": "bit_or(1)"
+  },
+  {
+   "name": "bit_xor",
+   "sql_name": "bit_xor",
+   "status": "resolved",
+   "probe": "bit_xor(1)"
+  },
+  {
+   "name": "bitmap_and_agg",
+   "sql_name": "bitmap_and_agg",
+   "status": "missing",
+   "probe": "bitmap_and_agg(X'00')",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `bitmap_and_agg` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "bitmap_bit_position",
+   "sql_name": "bitmap_bit_position",
+   "status": "resolved",
+   "probe": "bitmap_bit_position(1)"
+  },
+  {
+   "name": "bitmap_bucket_number",
+   "sql_name": "bitmap_bucket_number",
+   "status": "resolved",
+   "probe": "bitmap_bucket_number(1)"
+  },
+  {
+   "name": "bitmap_construct_agg",
+   "sql_name": "bitmap_construct_agg",
+   "status": "missing",
+   "probe": "bitmap_construct_agg()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `bitmap_construct_agg` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "bitmap_count",
+   "sql_name": "bitmap_count",
+   "status": "resolved",
+   "probe": "bitmap_count(X'00')"
+  },
+  {
+   "name": "bitmap_or_agg",
+   "sql_name": "bitmap_or_agg",
+   "status": "missing",
+   "probe": "bitmap_or_agg(X'00')",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `bitmap_or_agg` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "bitwise_not",
+   "sql_name": "~",
+   "status": "arity",
+   "probe": "~1",
+   "error": "invalid argument: found ~ at 0:1 expected something else, ';', statement, or end of input"
+  },
+  {
+   "name": "bool_and",
+   "sql_name": "bool_and",
+   "status": "arity",
+   "probe": "bool_and()",
+   "error": "Failed to coerce arguments to satisfy a call to 'bool_and' function: coercion from Utf8, Utf8, Utf8 to the signature Exact(Boolean) failed. No function matches the given name and argument types 'bool_and(Utf8, Utf8, Utf8)'. You might need to add explicit type casts."
+  },
+  {
+   "name": "bool_or",
+   "sql_name": "bool_or",
+   "status": "arity",
+   "probe": "bool_or()",
+   "error": "Failed to coerce arguments to satisfy a call to 'bool_or' function: coercion from Utf8, Utf8, Utf8 to the signature Exact(Boolean) failed. No function matches the given name and argument types 'bool_or(Utf8, Utf8, Utf8)'. You might need to add explicit type casts."
+  },
+  {
+   "name": "bround",
+   "sql_name": "bround",
+   "status": "missing",
+   "probe": "bround()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `bround` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "btrim",
+   "sql_name": "btrim",
+   "status": "resolved",
+   "probe": "btrim('a')"
+  },
+  {
+   "name": "cardinality",
+   "sql_name": "cardinality",
+   "status": "resolved",
+   "probe": "cardinality(array(1, 2))"
+  },
+  {
+   "name": "cbrt",
+   "sql_name": "cbrt",
+   "status": "resolved",
+   "probe": "cbrt(1)"
+  },
+  {
+   "name": "ceil",
+   "sql_name": "ceil",
+   "status": "resolved",
+   "probe": "ceil(1)"
+  },
+  {
+   "name": "ceiling",
+   "sql_name": "ceiling",
+   "status": "resolved",
+   "probe": "ceiling(1)"
+  },
+  {
+   "name": "char",
+   "sql_name": "char",
+   "status": "resolved",
+   "probe": "char(1)"
+  },
+  {
+   "name": "char_length",
+   "sql_name": "char_length",
+   "status": "resolved",
+   "probe": "char_length(1)"
+  },
+  {
+   "name": "character_length",
+   "sql_name": "character_length",
+   "status": "resolved",
+   "probe": "character_length(1)"
+  },
+  {
+   "name": "coalesce",
+   "sql_name": "coalesce",
+   "status": "resolved",
+   "probe": "coalesce(1)"
+  },
+  {
+   "name": "collate",
+   "sql_name": "collate",
+   "status": "missing",
+   "probe": "collate()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `collate` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "collation",
+   "sql_name": "collation",
+   "status": "missing",
+   "probe": "collation()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `collation` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "collect_list",
+   "sql_name": "collect_list",
+   "status": "resolved",
+   "probe": "collect_list(1)"
+  },
+  {
+   "name": "collect_set",
+   "sql_name": "collect_set",
+   "status": "resolved",
+   "probe": "collect_set(1)"
+  },
+  {
+   "name": "collect_union",
+   "sql_name": "collect_union",
+   "status": "missing",
+   "probe": "collect_union()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `collect_union` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "concat",
+   "sql_name": "concat",
+   "status": "resolved",
+   "probe": "concat()"
+  },
+  {
+   "name": "concat_ws",
+   "sql_name": "concat_ws",
+   "status": "resolved",
+   "probe": "concat_ws(1)"
+  },
+  {
+   "name": "contains",
+   "sql_name": "contains",
+   "status": "resolved",
+   "probe": "contains('a', 'a')"
+  },
+  {
+   "name": "conv",
+   "sql_name": "conv",
+   "status": "missing",
+   "probe": "conv()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `conv` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "convert_timezone",
+   "sql_name": "convert_timezone",
+   "status": "missing",
+   "probe": "convert_timezone('UTC', 'UTC', TIMESTAMP_NTZ'2024-01-01 00:00:00')",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `convert_timezone` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "corr",
+   "sql_name": "corr",
+   "status": "resolved",
+   "probe": "corr(1, 1)"
+  },
+  {
+   "name": "cos",
+   "sql_name": "cos",
+   "status": "resolved",
+   "probe": "cos(1)"
+  },
+  {
+   "name": "cosh",
+   "sql_name": "cosh",
+   "status": "resolved",
+   "probe": "cosh(1)"
+  },
+  {
+   "name": "cot",
+   "sql_name": "cot",
+   "status": "resolved",
+   "probe": "cot(1)"
+  },
+  {
+   "name": "count",
+   "sql_name": "count",
+   "status": "resolved",
+   "probe": "count()"
+  },
+  {
+   "name": "count_distinct",
+   "sql_name": "count",
+   "status": "resolved",
+   "probe": "count()"
+  },
+  {
+   "name": "count_if",
+   "sql_name": "count_if",
+   "status": "resolved",
+   "probe": "count_if(1)"
+  },
+  {
+   "name": "count_min_sketch",
+   "sql_name": "count_min_sketch",
+   "status": "missing",
+   "probe": "count_min_sketch(1, 0.5D, 0.5D, 1)",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `count_min_sketch` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "counter_diff",
+   "sql_name": "counter_diff",
+   "status": "missing",
+   "probe": "counter_diff()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `counter_diff` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "covar_pop",
+   "sql_name": "covar_pop",
+   "status": "resolved",
+   "probe": "covar_pop(1, 1)"
+  },
+  {
+   "name": "covar_samp",
+   "sql_name": "covar_samp",
+   "status": "resolved",
+   "probe": "covar_samp(1, 1)"
+  },
+  {
+   "name": "crc32",
+   "sql_name": "crc32",
+   "status": "resolved",
+   "probe": "crc32('a')"
+  },
+  {
+   "name": "create_map",
+   "sql_name": "create_map",
+   "status": "resolved",
+   "probe": "SELECT map('a', 1)"
+  },
+  {
+   "name": "csc",
+   "sql_name": "csc",
+   "status": "resolved",
+   "probe": "csc(1)"
+  },
+  {
+   "name": "cume_dist",
+   "sql_name": "cume_dist",
+   "status": "resolved",
+   "probe": "SELECT cume_dist() OVER (ORDER BY 1)"
+  },
+  {
+   "name": "curdate",
+   "sql_name": "curdate",
+   "status": "missing",
+   "probe": "curdate()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `curdate` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "current_catalog",
+   "sql_name": "current_catalog",
+   "status": "resolved",
+   "probe": "current_catalog()"
+  },
+  {
+   "name": "current_database",
+   "sql_name": "current_database",
+   "status": "resolved",
+   "probe": "current_database()"
+  },
+  {
+   "name": "current_date",
+   "sql_name": "current_date",
+   "status": "resolved",
+   "probe": "current_date()"
+  },
+  {
+   "name": "current_path",
+   "sql_name": "current_path",
+   "status": "missing",
+   "probe": "current_path()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `current_path` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "current_schema",
+   "sql_name": "current_schema",
+   "status": "resolved",
+   "probe": "current_schema()"
+  },
+  {
+   "name": "current_time",
+   "sql_name": "current_time",
+   "status": "arity",
+   "probe": "current_time()",
+   "error": "The function 'current_time' expected zero argument but received 3. No function matches the given name and argument types 'current_time(Utf8, Utf8, Utf8)'. You might need to add explicit type casts."
+  },
+  {
+   "name": "current_timestamp",
+   "sql_name": "current_timestamp",
+   "status": "arity",
+   "probe": "current_timestamp()",
+   "error": "invalid argument: found 'a' at 25:28 expected ')', or identifier"
+  },
+  {
+   "name": "current_timezone",
+   "sql_name": "current_timezone",
+   "status": "missing",
+   "probe": "current_timezone()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `current_timezone` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "current_user",
+   "sql_name": "current_user",
+   "status": "resolved",
+   "probe": "current_user()"
+  },
+  {
+   "name": "date_add",
+   "sql_name": "date_add",
+   "status": "resolved",
+   "probe": "date_add(DATE'2024-01-01', 1)"
+  },
+  {
+   "name": "date_diff",
+   "sql_name": "date_diff",
+   "status": "resolved",
+   "probe": "date_diff('a', 'a')"
+  },
+  {
+   "name": "date_format",
+   "sql_name": "date_format",
+   "status": "resolved",
+   "probe": "date_format(DATE'2024-01-01', 'yyyy')"
+  },
+  {
+   "name": "date_from_unix_date",
+   "sql_name": "date_from_unix_date",
+   "status": "missing",
+   "probe": "date_from_unix_date()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `date_from_unix_date` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "date_part",
+   "sql_name": "date_part",
+   "status": "arity",
+   "probe": "date_part()",
+   "error": "Internal error: Function 'date_part' failed to match any signature, errors: Error during planning: Function 'date_part' expects 2 arguments but received 3,Error during planning: Function 'date_part' expects 2 arguments but received 3."
+  },
+  {
+   "name": "date_sub",
+   "sql_name": "date_sub",
+   "status": "resolved",
+   "probe": "date_sub(DATE'2024-01-01', 1)"
+  },
+  {
+   "name": "date_trunc",
+   "sql_name": "date_trunc",
+   "status": "resolved",
+   "probe": "date_trunc('DAY', TIMESTAMP'2024-01-01 00:00:00')"
+  },
+  {
+   "name": "dateadd",
+   "sql_name": "dateadd",
+   "status": "resolved",
+   "probe": "dateadd(DATE'2024-01-01', 1)"
+  },
+  {
+   "name": "datediff",
+   "sql_name": "datediff",
+   "status": "resolved",
+   "probe": "datediff('a', 'a')"
+  },
+  {
+   "name": "datepart",
+   "sql_name": "datepart",
+   "status": "arity",
+   "probe": "datepart()",
+   "error": "Internal error: Function 'date_part' failed to match any signature, errors: Error during planning: Function 'date_part' expects 2 arguments but received 3,Error during planning: Function 'date_part' expects 2 arguments but received 3."
+  },
+  {
+   "name": "day",
+   "sql_name": "day",
+   "status": "missing",
+   "probe": "day()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `dayofmonth` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "dayname",
+   "sql_name": "dayname",
+   "status": "missing",
+   "probe": "dayname()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `dayname` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "dayofmonth",
+   "sql_name": "dayofmonth",
+   "status": "missing",
+   "probe": "dayofmonth()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `dayofmonth` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "dayofweek",
+   "sql_name": "dayofweek",
+   "status": "missing",
+   "probe": "dayofweek()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `dayofweek` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "dayofyear",
+   "sql_name": "dayofyear",
+   "status": "missing",
+   "probe": "dayofyear()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `dayofyear` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "decode",
+   "sql_name": "decode",
+   "status": "resolved",
+   "probe": "decode('a', 'a')"
+  },
+  {
+   "name": "degrees",
+   "sql_name": "degrees",
+   "status": "resolved",
+   "probe": "degrees(1)"
+  },
+  {
+   "name": "dense_rank",
+   "sql_name": "dense_rank",
+   "status": "resolved",
+   "probe": "SELECT dense_rank() OVER (ORDER BY 1)"
+  },
+  {
+   "name": "e",
+   "sql_name": "e",
+   "status": "missing",
+   "probe": "e()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `e` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "element_at",
+   "sql_name": "element_at",
+   "status": "resolved",
+   "probe": "element_at(map('a', 1), 'a')"
+  },
+  {
+   "name": "elt",
+   "sql_name": "elt",
+   "status": "resolved",
+   "probe": "elt(1, 'a')"
+  },
+  {
+   "name": "encode",
+   "sql_name": "encode",
+   "status": "resolved",
+   "probe": "encode('a', 'a')"
+  },
+  {
+   "name": "endswith",
+   "sql_name": "endswith",
+   "status": "missing",
+   "probe": "endswith()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `endswith` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "equal_null",
+   "sql_name": "equal_null",
+   "status": "resolved",
+   "probe": "equal_null(1, 1)"
+  },
+  {
+   "name": "every",
+   "sql_name": "every",
+   "status": "arity",
+   "probe": "every()",
+   "error": "Failed to coerce arguments to satisfy a call to 'bool_and' function: coercion from Utf8, Utf8, Utf8 to the signature Exact(Boolean) failed. No function matches the given name and argument types 'bool_and(Utf8, Utf8, Utf8)'. You might need to add explicit type casts."
+  },
+  {
+   "name": "exists",
+   "sql_name": "exists",
+   "status": "missing",
+   "probe": "exists(array(1), x -> x > 0)",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `exists` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "exp",
+   "sql_name": "exp",
+   "status": "resolved",
+   "probe": "exp(1)"
+  },
+  {
+   "name": "explode",
+   "sql_name": "explode",
+   "status": "missing",
+   "probe": "explode()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `explode` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "explode_outer",
+   "sql_name": "explode_outer",
+   "status": "missing",
+   "probe": "explode_outer()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `explode_outer` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "expm1",
+   "sql_name": "expm1",
+   "status": "resolved",
+   "probe": "expm1(1)"
+  },
+  {
+   "name": "extract",
+   "sql_name": "extract",
+   "status": "missing",
+   "probe": "extract()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `extract` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "factorial",
+   "sql_name": "factorial",
+   "status": "resolved",
+   "probe": "factorial(1)"
+  },
+  {
+   "name": "filter",
+   "sql_name": "filter",
+   "status": "missing",
+   "probe": "filter(array(1), x -> x > 0)",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `filter` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "find_in_set",
+   "sql_name": "find_in_set",
+   "status": "resolved",
+   "probe": "find_in_set(1, 1)"
+  },
+  {
+   "name": "first",
+   "sql_name": "first",
+   "status": "resolved",
+   "probe": "first(1)"
+  },
+  {
+   "name": "first_value",
+   "sql_name": "first_value",
+   "status": "resolved",
+   "probe": "first_value(1)"
+  },
+  {
+   "name": "flatten",
+   "sql_name": "flatten",
+   "status": "resolved",
+   "probe": "flatten(array(1, 2))"
+  },
+  {
+   "name": "floor",
+   "sql_name": "floor",
+   "status": "resolved",
+   "probe": "floor(1)"
+  },
+  {
+   "name": "forall",
+   "sql_name": "forall",
+   "status": "missing",
+   "probe": "forall(array(1), x -> x > 0)",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `forall` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "format_number",
+   "sql_name": "format_number",
+   "status": "missing",
+   "probe": "format_number(1.5, 2)",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `format_number` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "format_string",
+   "sql_name": "format_string",
+   "status": "resolved",
+   "probe": "format_string('%s', 'a')"
+  },
+  {
+   "name": "from_base32",
+   "sql_name": "from_base32",
+   "status": "missing",
+   "probe": "from_base32()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `from_base32` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "from_csv",
+   "sql_name": "from_csv",
+   "status": "missing",
+   "probe": "from_csv('1', 'a int')",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `from_csv` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "from_json",
+   "sql_name": "from_json",
+   "status": "missing",
+   "probe": "from_json('{}', 'a int')",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `from_json` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "from_unixtime",
+   "sql_name": "from_unixtime",
+   "status": "arity",
+   "probe": "from_unixtime()",
+   "error": "Failed to coerce arguments to satisfy a call to 'from_unixtime' function: coercion from Utf8, Utf8, Utf8 to the signature OneOf(Exact(Int64, Utf8), Exact(Int64)) failed. No function matches the given name and argument types 'from_unixtime(Utf8, Utf8, Utf8)'. You might need to add explicit type casts"
+  },
+  {
+   "name": "from_utc_timestamp",
+   "sql_name": "from_utc_timestamp",
+   "status": "resolved",
+   "probe": "from_utc_timestamp(TIMESTAMP'2024-01-01 00:00:00', 'UTC')"
+  },
+  {
+   "name": "from_xml",
+   "sql_name": "from_xml",
+   "status": "missing",
+   "probe": "from_xml('<a>1</a>', 'a int')",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `from_xml` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "get",
+   "sql_name": "get",
+   "status": "missing",
+   "probe": "get()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `get` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "get_json_object",
+   "sql_name": "get_json_object",
+   "status": "missing",
+   "probe": "get_json_object('{}', '$.a')",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `get_json_object` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "getbit",
+   "sql_name": "getbit",
+   "status": "resolved",
+   "probe": "getbit(1, 1)"
+  },
+  {
+   "name": "greatest",
+   "sql_name": "greatest",
+   "status": "resolved",
+   "probe": "greatest(1)"
+  },
+  {
+   "name": "grouping",
+   "sql_name": "grouping",
+   "status": "resolved",
+   "probe": "SELECT grouping(a) FROM VALUES (1) AS t(a) GROUP BY ROLLUP(a)"
+  },
+  {
+   "name": "grouping_id",
+   "sql_name": "grouping_id",
+   "status": "missing",
+   "probe": "SELECT grouping_id(a) FROM VALUES (1) AS t(a) GROUP BY ROLLUP(a)",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `grouping_id` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "hash",
+   "sql_name": "hash",
+   "status": "missing",
+   "probe": "hash()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `hash` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "hex",
+   "sql_name": "hex",
+   "status": "resolved",
+   "probe": "hex(1)"
+  },
+  {
+   "name": "histogram_numeric",
+   "sql_name": "histogram_numeric",
+   "status": "missing",
+   "probe": "histogram_numeric(1, 2)",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `histogram_numeric` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "hll_sketch_agg",
+   "sql_name": "hll_sketch_agg",
+   "status": "missing",
+   "probe": "hll_sketch_agg()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `hll_sketch_agg` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "hll_sketch_estimate",
+   "sql_name": "hll_sketch_estimate",
+   "status": "missing",
+   "probe": "hll_sketch_estimate()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `hll_sketch_estimate` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "hll_union",
+   "sql_name": "hll_union",
+   "status": "missing",
+   "probe": "hll_union()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `hll_union` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "hll_union_agg",
+   "sql_name": "hll_union_agg",
+   "status": "missing",
+   "probe": "hll_union_agg()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `hll_union_agg` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "hmac",
+   "sql_name": "hmac",
+   "status": "missing",
+   "probe": "hmac()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `hmac` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "hour",
+   "sql_name": "hour",
+   "status": "arity",
+   "probe": "hour()",
+   "error": "Function 'hour' expects 1 arguments but received 3. No function matches the given name and argument types 'hour(Utf8, Utf8, Utf8)'. You might need to add explicit type casts."
+  },
+  {
+   "name": "hypot",
+   "sql_name": "hypot",
+   "status": "resolved",
+   "probe": "hypot(1, 1)"
+  },
+  {
+   "name": "ifnull",
+   "sql_name": "ifnull",
+   "status": "resolved",
+   "probe": "ifnull(1)"
+  },
+  {
+   "name": "ilike",
+   "sql_name": "ilike",
+   "status": "resolved",
+   "probe": "ilike('a', 'a')"
+  },
+  {
+   "name": "initcap",
+   "sql_name": "initcap",
+   "status": "resolved",
+   "probe": "initcap('a')"
+  },
+  {
+   "name": "inline",
+   "sql_name": "inline",
+   "status": "resolved",
+   "probe": "inline(array(struct(1)))"
+  },
+  {
+   "name": "inline_outer",
+   "sql_name": "inline_outer",
+   "status": "resolved",
+   "probe": "inline_outer(array(struct(1)))"
+  },
+  {
+   "name": "input_file_block_length",
+   "sql_name": "input_file_block_length",
+   "status": "missing",
+   "probe": "input_file_block_length()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `input_file_block_length` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "input_file_block_start",
+   "sql_name": "input_file_block_start",
+   "status": "missing",
+   "probe": "input_file_block_start()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `input_file_block_start` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "input_file_name",
+   "sql_name": "input_file_name",
+   "status": "resolved",
+   "probe": "input_file_name()"
+  },
+  {
+   "name": "instr",
+   "sql_name": "instr",
+   "status": "resolved",
+   "probe": "instr('a', 'a')"
+  },
+  {
+   "name": "is_valid_utf8",
+   "sql_name": "is_valid_utf8",
+   "status": "resolved",
+   "probe": "is_valid_utf8(1)"
+  },
+  {
+   "name": "is_valid_variant",
+   "sql_name": "is_valid_variant",
+   "status": "missing",
+   "probe": "is_valid_variant()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `is_valid_variant` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "is_variant_null",
+   "sql_name": "is_variant_null",
+   "status": "missing",
+   "probe": "is_variant_null()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `is_variant_null` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "isnan",
+   "sql_name": "isnan",
+   "status": "resolved",
+   "probe": "isnan(1)"
+  },
+  {
+   "name": "isnotnull",
+   "sql_name": "isnotnull",
+   "status": "resolved",
+   "probe": "isnotnull(1)"
+  },
+  {
+   "name": "isnull",
+   "sql_name": "isnull",
+   "status": "resolved",
+   "probe": "isnull(1)"
+  },
+  {
+   "name": "jaro_winkler_similarity",
+   "sql_name": "jaro_winkler_similarity",
+   "status": "missing",
+   "probe": "jaro_winkler_similarity()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `jaro_winkler_similarity` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "java_method",
+   "sql_name": "java_method",
+   "status": "missing",
+   "probe": "java_method('java.util.UUID', 'randomUUID')",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `java_method` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "json_array_length",
+   "sql_name": "json_array_length",
+   "status": "missing",
+   "probe": "json_array_length()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `json_array_length` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "json_object_keys",
+   "sql_name": "json_object_keys",
+   "status": "missing",
+   "probe": "json_object_keys()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `json_object_keys` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "json_tuple",
+   "sql_name": "json_tuple",
+   "status": "resolved",
+   "probe": "json_tuple('{}', 'a')"
+  },
+  {
+   "name": "kll_merge_agg_bigint",
+   "sql_name": "kll_merge_agg_bigint",
+   "status": "missing",
+   "probe": "kll_merge_agg_bigint()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `kll_merge_agg_bigint` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "kll_merge_agg_double",
+   "sql_name": "kll_merge_agg_double",
+   "status": "missing",
+   "probe": "kll_merge_agg_double()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `kll_merge_agg_double` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "kll_merge_agg_float",
+   "sql_name": "kll_merge_agg_float",
+   "status": "missing",
+   "probe": "kll_merge_agg_float()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `kll_merge_agg_float` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "kll_sketch_agg_bigint",
+   "sql_name": "kll_sketch_agg_bigint",
+   "status": "missing",
+   "probe": "kll_sketch_agg_bigint()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `kll_sketch_agg_bigint` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "kll_sketch_agg_double",
+   "sql_name": "kll_sketch_agg_double",
+   "status": "missing",
+   "probe": "kll_sketch_agg_double()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `kll_sketch_agg_double` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "kll_sketch_agg_float",
+   "sql_name": "kll_sketch_agg_float",
+   "status": "missing",
+   "probe": "kll_sketch_agg_float()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `kll_sketch_agg_float` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "kll_sketch_get_n_bigint",
+   "sql_name": "kll_sketch_get_n_bigint",
+   "status": "missing",
+   "probe": "kll_sketch_get_n_bigint()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `kll_sketch_get_n_bigint` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "kll_sketch_get_n_double",
+   "sql_name": "kll_sketch_get_n_double",
+   "status": "missing",
+   "probe": "kll_sketch_get_n_double()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `kll_sketch_get_n_double` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "kll_sketch_get_n_float",
+   "sql_name": "kll_sketch_get_n_float",
+   "status": "missing",
+   "probe": "kll_sketch_get_n_float()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `kll_sketch_get_n_float` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "kll_sketch_get_quantile_bigint",
+   "sql_name": "kll_sketch_get_quantile_bigint",
+   "status": "missing",
+   "probe": "kll_sketch_get_quantile_bigint()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `kll_sketch_get_quantile_bigint` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "kll_sketch_get_quantile_double",
+   "sql_name": "kll_sketch_get_quantile_double",
+   "status": "missing",
+   "probe": "kll_sketch_get_quantile_double()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `kll_sketch_get_quantile_double` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "kll_sketch_get_quantile_float",
+   "sql_name": "kll_sketch_get_quantile_float",
+   "status": "missing",
+   "probe": "kll_sketch_get_quantile_float()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `kll_sketch_get_quantile_float` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "kll_sketch_get_rank_bigint",
+   "sql_name": "kll_sketch_get_rank_bigint",
+   "status": "missing",
+   "probe": "kll_sketch_get_rank_bigint()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `kll_sketch_get_rank_bigint` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "kll_sketch_get_rank_double",
+   "sql_name": "kll_sketch_get_rank_double",
+   "status": "missing",
+   "probe": "kll_sketch_get_rank_double()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `kll_sketch_get_rank_double` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "kll_sketch_get_rank_float",
+   "sql_name": "kll_sketch_get_rank_float",
+   "status": "missing",
+   "probe": "kll_sketch_get_rank_float()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `kll_sketch_get_rank_float` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "kll_sketch_merge_bigint",
+   "sql_name": "kll_sketch_merge_bigint",
+   "status": "missing",
+   "probe": "kll_sketch_merge_bigint()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `kll_sketch_merge_bigint` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "kll_sketch_merge_double",
+   "sql_name": "kll_sketch_merge_double",
+   "status": "missing",
+   "probe": "kll_sketch_merge_double()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `kll_sketch_merge_double` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "kll_sketch_merge_float",
+   "sql_name": "kll_sketch_merge_float",
+   "status": "missing",
+   "probe": "kll_sketch_merge_float()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `kll_sketch_merge_float` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "kll_sketch_to_string_bigint",
+   "sql_name": "kll_sketch_to_string_bigint",
+   "status": "missing",
+   "probe": "kll_sketch_to_string_bigint()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `kll_sketch_to_string_bigint` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "kll_sketch_to_string_double",
+   "sql_name": "kll_sketch_to_string_double",
+   "status": "missing",
+   "probe": "kll_sketch_to_string_double()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `kll_sketch_to_string_double` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "kll_sketch_to_string_float",
+   "sql_name": "kll_sketch_to_string_float",
+   "status": "missing",
+   "probe": "kll_sketch_to_string_float()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `kll_sketch_to_string_float` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "kurtosis",
+   "sql_name": "kurtosis",
+   "status": "missing",
+   "probe": "kurtosis()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `kurtosis` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "lag",
+   "sql_name": "lag",
+   "status": "resolved",
+   "probe": "SELECT lag(1) OVER (ORDER BY 1)"
+  },
+  {
+   "name": "last",
+   "sql_name": "last",
+   "status": "resolved",
+   "probe": "last(1)"
+  },
+  {
+   "name": "last_day",
+   "sql_name": "last_day",
+   "status": "resolved",
+   "probe": "last_day(DATE'2024-01-01')"
+  },
+  {
+   "name": "last_value",
+   "sql_name": "last_value",
+   "status": "resolved",
+   "probe": "last_value(1)"
+  },
+  {
+   "name": "lcase",
+   "sql_name": "lcase",
+   "status": "resolved",
+   "probe": "lcase('a')"
+  },
+  {
+   "name": "lead",
+   "sql_name": "lead",
+   "status": "resolved",
+   "probe": "SELECT lead(1) OVER (ORDER BY 1)"
+  },
+  {
+   "name": "least",
+   "sql_name": "least",
+   "status": "resolved",
+   "probe": "least(1)"
+  },
+  {
+   "name": "left",
+   "sql_name": "left",
+   "status": "resolved",
+   "probe": "left(1, 1)"
+  },
+  {
+   "name": "length",
+   "sql_name": "length",
+   "status": "resolved",
+   "probe": "length(1)"
+  },
+  {
+   "name": "levenshtein",
+   "sql_name": "levenshtein",
+   "status": "resolved",
+   "probe": "levenshtein('a', 'a')"
+  },
+  {
+   "name": "like",
+   "sql_name": "like",
+   "status": "resolved",
+   "probe": "like('a', 'a')"
+  },
+  {
+   "name": "listagg",
+   "sql_name": "listagg",
+   "status": "missing",
+   "probe": "listagg()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `listagg` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "listagg_distinct",
+   "sql_name": "listagg_distinct",
+   "status": "missing",
+   "probe": "listagg_distinct()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `listagg_distinct` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "ln",
+   "sql_name": "ln",
+   "status": "resolved",
+   "probe": "ln(1)"
+  },
+  {
+   "name": "localtimestamp",
+   "sql_name": "localtimestamp",
+   "status": "missing",
+   "probe": "localtimestamp()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `localtimestamp` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "locate",
+   "sql_name": "locate",
+   "status": "resolved",
+   "probe": "locate('a', 'a')"
+  },
+  {
+   "name": "log",
+   "sql_name": "log",
+   "status": "resolved",
+   "probe": "log(1)"
+  },
+  {
+   "name": "log10",
+   "sql_name": "log10",
+   "status": "resolved",
+   "probe": "log10(1)"
+  },
+  {
+   "name": "log1p",
+   "sql_name": "log1p",
+   "status": "missing",
+   "probe": "log1p()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `log1p` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "log2",
+   "sql_name": "log2",
+   "status": "resolved",
+   "probe": "log2(1)"
+  },
+  {
+   "name": "lower",
+   "sql_name": "lower",
+   "status": "resolved",
+   "probe": "lower('a')"
+  },
+  {
+   "name": "lpad",
+   "sql_name": "lpad",
+   "status": "resolved",
+   "probe": "lpad(1, 1)"
+  },
+  {
+   "name": "ltrim",
+   "sql_name": "ltrim",
+   "status": "resolved",
+   "probe": "ltrim('a')"
+  },
+  {
+   "name": "make_date",
+   "sql_name": "make_date",
+   "status": "resolved",
+   "probe": "make_date(2024, 1, 1)"
+  },
+  {
+   "name": "make_dt_interval",
+   "sql_name": "make_dt_interval",
+   "status": "resolved",
+   "probe": "make_dt_interval()"
+  },
+  {
+   "name": "make_interval",
+   "sql_name": "make_interval",
+   "status": "resolved",
+   "probe": "make_interval(1)"
+  },
+  {
+   "name": "make_time",
+   "sql_name": "make_time",
+   "status": "resolved",
+   "probe": "make_time('a', 1, 'a')"
+  },
+  {
+   "name": "make_timestamp",
+   "sql_name": "make_timestamp",
+   "status": "missing",
+   "probe": "make_timestamp(2024, 1, 1, 0, 0, 0)",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `make_timestamp` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "make_timestamp_ltz",
+   "sql_name": "make_timestamp_ltz",
+   "status": "missing",
+   "probe": "make_timestamp_ltz(2024, 1, 1, 0, 0, 0)",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `make_timestamp_ltz` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "make_timestamp_ntz",
+   "sql_name": "make_timestamp_ntz",
+   "status": "missing",
+   "probe": "make_timestamp_ntz(2024, 1, 1, 0, 0, 0)",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `make_timestamp_ntz` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "make_valid_utf8",
+   "sql_name": "make_valid_utf8",
+   "status": "resolved",
+   "probe": "make_valid_utf8(1)"
+  },
+  {
+   "name": "make_ym_interval",
+   "sql_name": "make_ym_interval",
+   "status": "missing",
+   "probe": "make_ym_interval()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `make_ym_interval` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "map_concat",
+   "sql_name": "map_concat",
+   "status": "missing",
+   "probe": "map_concat()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `map_concat` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "map_contains_key",
+   "sql_name": "map_contains_key",
+   "status": "missing",
+   "probe": "map_contains_key()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `map_contains_key` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "map_entries",
+   "sql_name": "map_entries",
+   "status": "resolved",
+   "probe": "map_entries(map('a', 1))"
+  },
+  {
+   "name": "map_filter",
+   "sql_name": "map_filter",
+   "status": "missing",
+   "probe": "map_filter(map('a', 1), (k, v) -> v > 0)",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `map_filter` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "map_from_arrays",
+   "sql_name": "map_from_arrays",
+   "status": "resolved",
+   "probe": "map_from_arrays(array('a'), array(1))"
+  },
+  {
+   "name": "map_from_entries",
+   "sql_name": "map_from_entries",
+   "status": "resolved",
+   "probe": "map_from_entries(array(struct('a', 1)))"
+  },
+  {
+   "name": "map_keys",
+   "sql_name": "map_keys",
+   "status": "resolved",
+   "probe": "map_keys(map('a', 1))"
+  },
+  {
+   "name": "map_values",
+   "sql_name": "map_values",
+   "status": "resolved",
+   "probe": "map_values(map('a', 1))"
+  },
+  {
+   "name": "map_zip_with",
+   "sql_name": "map_zip_with",
+   "status": "missing",
+   "probe": "map_zip_with(map('a', 1), map('a', 2), (k, a, b) -> a + b)",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `map_zip_with` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "mask",
+   "sql_name": "mask",
+   "status": "missing",
+   "probe": "mask()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `mask` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "max",
+   "sql_name": "max",
+   "status": "resolved",
+   "probe": "max(1)"
+  },
+  {
+   "name": "max_by",
+   "sql_name": "max_by",
+   "status": "missing",
+   "probe": "max_by()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `max_by` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "md5",
+   "sql_name": "md5",
+   "status": "resolved",
+   "probe": "md5('a')"
+  },
+  {
+   "name": "mean",
+   "sql_name": "mean",
+   "status": "resolved",
+   "probe": "mean(1)"
+  },
+  {
+   "name": "median",
+   "sql_name": "median",
+   "status": "resolved",
+   "probe": "median(1)"
+  },
+  {
+   "name": "min",
+   "sql_name": "min",
+   "status": "resolved",
+   "probe": "min(1)"
+  },
+  {
+   "name": "min_by",
+   "sql_name": "min_by",
+   "status": "missing",
+   "probe": "min_by()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `min_by` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "minute",
+   "sql_name": "minute",
+   "status": "arity",
+   "probe": "minute()",
+   "error": "Function 'minute' expects 1 arguments but received 3. No function matches the given name and argument types 'minute(Utf8, Utf8, Utf8)'. You might need to add explicit type casts."
+  },
+  {
+   "name": "mode",
+   "sql_name": "mode",
+   "status": "missing",
+   "probe": "mode()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `mode` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "monotonically_increasing_id",
+   "sql_name": "monotonically_increasing_id",
+   "status": "error",
+   "probe": "monotonically_increasing_id()",
+   "error": "monotonically_increasing_id"
+  },
+  {
+   "name": "month",
+   "sql_name": "month",
+   "status": "missing",
+   "probe": "month()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `month` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "monthname",
+   "sql_name": "monthname",
+   "status": "resolved",
+   "probe": "monthname(DATE'2024-01-01')"
+  },
+  {
+   "name": "months_between",
+   "sql_name": "months_between",
+   "status": "missing",
+   "probe": "months_between()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `months_between` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "named_struct",
+   "sql_name": "named_struct",
+   "status": "resolved",
+   "probe": "named_struct('a', 1)"
+  },
+  {
+   "name": "nanvl",
+   "sql_name": "nanvl",
+   "status": "resolved",
+   "probe": "nanvl(1, 1)"
+  },
+  {
+   "name": "negate",
+   "sql_name": "negate",
+   "status": "missing",
+   "probe": "negate()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `negate` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "negative",
+   "sql_name": "negative",
+   "status": "resolved",
+   "probe": "negative(1)"
+  },
+  {
+   "name": "next_day",
+   "sql_name": "next_day",
+   "status": "resolved",
+   "probe": "next_day(DATE'2024-01-01', 1)"
+  },
+  {
+   "name": "now",
+   "sql_name": "now",
+   "status": "arity",
+   "probe": "now()",
+   "error": "The function 'now' expected zero argument but received 3. No function matches the given name and argument types 'now(Utf8, Utf8, Utf8)'. You might need to add explicit type casts."
+  },
+  {
+   "name": "nth_value",
+   "sql_name": "nth_value",
+   "status": "resolved",
+   "probe": "SELECT nth_value(1, 1) OVER (ORDER BY 1)"
+  },
+  {
+   "name": "ntile",
+   "sql_name": "ntile",
+   "status": "resolved",
+   "probe": "SELECT ntile(1) OVER (ORDER BY 1)"
+  },
+  {
+   "name": "nullif",
+   "sql_name": "nullif",
+   "status": "resolved",
+   "probe": "nullif(1, 1)"
+  },
+  {
+   "name": "nullifzero",
+   "sql_name": "nullifzero",
+   "status": "missing",
+   "probe": "nullifzero()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `nullifzero` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "nvl",
+   "sql_name": "nvl",
+   "status": "resolved",
+   "probe": "nvl(1)"
+  },
+  {
+   "name": "nvl2",
+   "sql_name": "nvl2",
+   "status": "resolved",
+   "probe": "nvl2('a', 1, 'a')"
+  },
+  {
+   "name": "octet_length",
+   "sql_name": "octet_length",
+   "status": "resolved",
+   "probe": "octet_length('a')"
+  },
+  {
+   "name": "overlay",
+   "sql_name": "overlay",
+   "status": "resolved",
+   "probe": "overlay(1, 1, 1)"
+  },
+  {
+   "name": "parse_json",
+   "sql_name": "parse_json",
+   "status": "missing",
+   "probe": "parse_json()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `parse_json` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "parse_url",
+   "sql_name": "parse_url",
+   "status": "resolved",
+   "probe": "parse_url('http://a/b', 'HOST')"
+  },
+  {
+   "name": "percent_rank",
+   "sql_name": "percent_rank",
+   "status": "resolved",
+   "probe": "SELECT percent_rank() OVER (ORDER BY 1)"
+  },
+  {
+   "name": "percentile",
+   "sql_name": "percentile",
+   "status": "missing",
+   "probe": "percentile(1, 0.5)",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `percentile` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "percentile_approx",
+   "sql_name": "percentile_approx",
+   "status": "resolved",
+   "probe": "percentile_approx(1, 0.5)"
+  },
+  {
+   "name": "pi",
+   "sql_name": "pi",
+   "status": "resolved",
+   "probe": "pi()"
+  },
+  {
+   "name": "pmod",
+   "sql_name": "pmod",
+   "status": "resolved",
+   "probe": "pmod(1, 1)"
+  },
+  {
+   "name": "posexplode",
+   "sql_name": "posexplode",
+   "status": "missing",
+   "probe": "posexplode()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `posexplode` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "posexplode_outer",
+   "sql_name": "posexplode_outer",
+   "status": "missing",
+   "probe": "posexplode_outer()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `posexplode_outer` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "position",
+   "sql_name": "position",
+   "status": "resolved",
+   "probe": "position('a', 'a')"
+  },
+  {
+   "name": "positive",
+   "sql_name": "positive",
+   "status": "resolved",
+   "probe": "positive(1)"
+  },
+  {
+   "name": "pow",
+   "sql_name": "pow",
+   "status": "resolved",
+   "probe": "pow(1, 1)"
+  },
+  {
+   "name": "power",
+   "sql_name": "power",
+   "status": "resolved",
+   "probe": "power(1, 1)"
+  },
+  {
+   "name": "printf",
+   "sql_name": "printf",
+   "status": "resolved",
+   "probe": "printf('%s', 'a')"
+  },
+  {
+   "name": "product",
+   "sql_name": "product",
+   "status": "missing",
+   "probe": "product()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `product` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "quarter",
+   "sql_name": "quarter",
+   "status": "missing",
+   "probe": "quarter()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `quarter` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "quote",
+   "sql_name": "quote",
+   "status": "resolved",
+   "probe": "quote(1)"
+  },
+  {
+   "name": "radians",
+   "sql_name": "radians",
+   "status": "resolved",
+   "probe": "radians(1)"
+  },
+  {
+   "name": "raise_error",
+   "sql_name": "raise_error",
+   "status": "missing",
+   "probe": "SELECT raise_error('x')",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `raise_error` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "rand",
+   "sql_name": "rand",
+   "status": "resolved",
+   "probe": "rand()"
+  },
+  {
+   "name": "randn",
+   "sql_name": "randn",
+   "status": "missing",
+   "probe": "randn()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `randn` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "randstr",
+   "sql_name": "randstr",
+   "status": "missing",
+   "probe": "randstr()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `randstr` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "rank",
+   "sql_name": "rank",
+   "status": "resolved",
+   "probe": "SELECT rank() OVER (ORDER BY 1)"
+  },
+  {
+   "name": "reduce",
+   "sql_name": "reduce",
+   "status": "missing",
+   "probe": "reduce(array(1), 0, (a, x) -> a + x)",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `reduce` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "reflect",
+   "sql_name": "reflect",
+   "status": "missing",
+   "probe": "reflect('java.util.UUID', 'randomUUID')",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `reflect` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "regexp",
+   "sql_name": "regexp",
+   "status": "resolved",
+   "probe": "regexp('a', 'a')"
+  },
+  {
+   "name": "regexp_count",
+   "sql_name": "regexp_count",
+   "status": "resolved",
+   "probe": "regexp_count(1, 1)"
+  },
+  {
+   "name": "regexp_extract",
+   "sql_name": "regexp_extract",
+   "status": "missing",
+   "probe": "regexp_extract('a', '(a)', 1)",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `regexp_extract` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "regexp_extract_all",
+   "sql_name": "regexp_extract_all",
+   "status": "missing",
+   "probe": "regexp_extract_all('a', '(a)', 1)",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `regexp_extract_all` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "regexp_instr",
+   "sql_name": "regexp_instr",
+   "status": "resolved",
+   "probe": "regexp_instr(1, 1)"
+  },
+  {
+   "name": "regexp_like",
+   "sql_name": "regexp_like",
+   "status": "resolved",
+   "probe": "regexp_like('a', 'a')"
+  },
+  {
+   "name": "regexp_replace",
+   "sql_name": "regexp_replace",
+   "status": "resolved",
+   "probe": "regexp_replace('a', 'a', 'b')"
+  },
+  {
+   "name": "regexp_substr",
+   "sql_name": "regexp_substr",
+   "status": "missing",
+   "probe": "regexp_substr()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `regexp_substr` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "regr_avgx",
+   "sql_name": "regr_avgx",
+   "status": "resolved",
+   "probe": "regr_avgx(1, 1)"
+  },
+  {
+   "name": "regr_avgy",
+   "sql_name": "regr_avgy",
+   "status": "resolved",
+   "probe": "regr_avgy(1, 1)"
+  },
+  {
+   "name": "regr_count",
+   "sql_name": "regr_count",
+   "status": "resolved",
+   "probe": "regr_count(1, 1)"
+  },
+  {
+   "name": "regr_intercept",
+   "sql_name": "regr_intercept",
+   "status": "resolved",
+   "probe": "regr_intercept(1, 1)"
+  },
+  {
+   "name": "regr_r2",
+   "sql_name": "regr_r2",
+   "status": "resolved",
+   "probe": "regr_r2(1, 1)"
+  },
+  {
+   "name": "regr_slope",
+   "sql_name": "regr_slope",
+   "status": "resolved",
+   "probe": "regr_slope(1, 1)"
+  },
+  {
+   "name": "regr_sxx",
+   "sql_name": "regr_sxx",
+   "status": "resolved",
+   "probe": "regr_sxx(1, 1)"
+  },
+  {
+   "name": "regr_sxy",
+   "sql_name": "regr_sxy",
+   "status": "resolved",
+   "probe": "regr_sxy(1, 1)"
+  },
+  {
+   "name": "regr_syy",
+   "sql_name": "regr_syy",
+   "status": "resolved",
+   "probe": "regr_syy(1, 1)"
+  },
+  {
+   "name": "repeat",
+   "sql_name": "repeat",
+   "status": "resolved",
+   "probe": "repeat('a', 1)"
+  },
+  {
+   "name": "replace",
+   "sql_name": "replace",
+   "status": "resolved",
+   "probe": "replace('a', 'a', 'a')"
+  },
+  {
+   "name": "reverse",
+   "sql_name": "reverse",
+   "status": "resolved",
+   "probe": "reverse(1)"
+  },
+  {
+   "name": "right",
+   "sql_name": "right",
+   "status": "resolved",
+   "probe": "right(1, 1)"
+  },
+  {
+   "name": "rint",
+   "sql_name": "rint",
+   "status": "resolved",
+   "probe": "rint(1)"
+  },
+  {
+   "name": "rlike",
+   "sql_name": "rlike",
+   "status": "resolved",
+   "probe": "rlike('a', 'a')"
+  },
+  {
+   "name": "round",
+   "sql_name": "round",
+   "status": "resolved",
+   "probe": "round(1)"
+  },
+  {
+   "name": "row_number",
+   "sql_name": "row_number",
+   "status": "resolved",
+   "probe": "SELECT row_number() OVER (ORDER BY 1)"
+  },
+  {
+   "name": "rpad",
+   "sql_name": "rpad",
+   "status": "resolved",
+   "probe": "rpad(1, 1)"
+  },
+  {
+   "name": "rtrim",
+   "sql_name": "rtrim",
+   "status": "resolved",
+   "probe": "rtrim('a')"
+  },
+  {
+   "name": "schema_of_csv",
+   "sql_name": "schema_of_csv",
+   "status": "missing",
+   "probe": "schema_of_csv('1')",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `schema_of_csv` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "schema_of_json",
+   "sql_name": "schema_of_json",
+   "status": "missing",
+   "probe": "schema_of_json('{}')",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `schema_of_json` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "schema_of_variant",
+   "sql_name": "schema_of_variant",
+   "status": "missing",
+   "probe": "schema_of_variant()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `schema_of_variant` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "schema_of_variant_agg",
+   "sql_name": "schema_of_variant_agg",
+   "status": "missing",
+   "probe": "schema_of_variant_agg()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `schema_of_variant_agg` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "schema_of_xml",
+   "sql_name": "schema_of_xml",
+   "status": "missing",
+   "probe": "schema_of_xml('<a>1</a>')",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `schema_of_xml` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "sec",
+   "sql_name": "sec",
+   "status": "resolved",
+   "probe": "sec(1)"
+  },
+  {
+   "name": "second",
+   "sql_name": "second",
+   "status": "arity",
+   "probe": "second()",
+   "error": "Function 'second' expects 1 arguments but received 3. No function matches the given name and argument types 'second(Utf8, Utf8, Utf8)'. You might need to add explicit type casts."
+  },
+  {
+   "name": "sentences",
+   "sql_name": "sentences",
+   "status": "missing",
+   "probe": "sentences()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `sentences` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "sequence",
+   "sql_name": "sequence",
+   "status": "missing",
+   "probe": "sequence(1, 3)",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `sequence` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "session_window",
+   "sql_name": "session_window",
+   "status": "missing",
+   "probe": "session_window(TIMESTAMP'2024-01-01 00:00:00', '5 minutes')",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `session_window` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "sha",
+   "sql_name": "sha",
+   "status": "resolved",
+   "probe": "sha('a')"
+  },
+  {
+   "name": "sha1",
+   "sql_name": "sha1",
+   "status": "resolved",
+   "probe": "sha1('a')"
+  },
+  {
+   "name": "sha2",
+   "sql_name": "sha2",
+   "status": "resolved",
+   "probe": "sha2('a', 256)"
+  },
+  {
+   "name": "shiftleft",
+   "sql_name": "shiftleft",
+   "status": "resolved",
+   "probe": "shiftleft(1, 1)"
+  },
+  {
+   "name": "shiftright",
+   "sql_name": "shiftright",
+   "status": "resolved",
+   "probe": "shiftright(1, 1)"
+  },
+  {
+   "name": "shiftrightunsigned",
+   "sql_name": "shiftrightunsigned",
+   "status": "resolved",
+   "probe": "shiftrightunsigned(1, 1)"
+  },
+  {
+   "name": "shuffle",
+   "sql_name": "shuffle",
+   "status": "resolved",
+   "probe": "shuffle(array(1, 2))"
+  },
+  {
+   "name": "sign",
+   "sql_name": "sign",
+   "status": "resolved",
+   "probe": "sign(1)"
+  },
+  {
+   "name": "signum",
+   "sql_name": "signum",
+   "status": "resolved",
+   "probe": "signum(1)"
+  },
+  {
+   "name": "sin",
+   "sql_name": "sin",
+   "status": "resolved",
+   "probe": "sin(1)"
+  },
+  {
+   "name": "sinh",
+   "sql_name": "sinh",
+   "status": "resolved",
+   "probe": "sinh(1)"
+  },
+  {
+   "name": "size",
+   "sql_name": "size",
+   "status": "resolved",
+   "probe": "size(array(1, 2))"
+  },
+  {
+   "name": "skewness",
+   "sql_name": "skewness",
+   "status": "missing",
+   "probe": "skewness()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `skewness` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "slice",
+   "sql_name": "slice",
+   "status": "arity",
+   "probe": "slice()",
+   "error": "slice does not support type Utf8. No function matches the given name and argument types 'slice(Utf8, Utf8, Utf8)'. You might need to add explicit type casts."
+  },
+  {
+   "name": "some",
+   "sql_name": "some",
+   "status": "arity",
+   "probe": "some()",
+   "error": "Failed to coerce arguments to satisfy a call to 'bool_or' function: coercion from Utf8, Utf8, Utf8 to the signature Exact(Boolean) failed. No function matches the given name and argument types 'bool_or(Utf8, Utf8, Utf8)'. You might need to add explicit type casts."
+  },
+  {
+   "name": "sort_array",
+   "sql_name": "sort_array",
+   "status": "missing",
+   "probe": "sort_array()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `sort_array` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "soundex",
+   "sql_name": "soundex",
+   "status": "resolved",
+   "probe": "soundex('a')"
+  },
+  {
+   "name": "spark_partition_id",
+   "sql_name": "spark_partition_id",
+   "status": "resolved",
+   "probe": "spark_partition_id()"
+  },
+  {
+   "name": "split",
+   "sql_name": "split",
+   "status": "missing",
+   "probe": "split('a,b', ',')",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `split` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "split_part",
+   "sql_name": "split_part",
+   "status": "resolved",
+   "probe": "split_part('a,b', ',', 1)"
+  },
+  {
+   "name": "sqrt",
+   "sql_name": "sqrt",
+   "status": "resolved",
+   "probe": "sqrt(1)"
+  },
+  {
+   "name": "st_asbinary",
+   "sql_name": "st_asbinary",
+   "status": "missing",
+   "probe": "st_asbinary()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `st_asbinary` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "st_geogfromwkb",
+   "sql_name": "st_geogfromwkb",
+   "status": "missing",
+   "probe": "st_geogfromwkb()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `st_geogfromwkb` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "st_geomfromwkb",
+   "sql_name": "st_geomfromwkb",
+   "status": "missing",
+   "probe": "st_geomfromwkb()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `st_geomfromwkb` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "st_setsrid",
+   "sql_name": "st_setsrid",
+   "status": "missing",
+   "probe": "st_setsrid()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `st_setsrid` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "st_srid",
+   "sql_name": "st_srid",
+   "status": "missing",
+   "probe": "st_srid()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `st_srid` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "stack",
+   "sql_name": "stack",
+   "status": "missing",
+   "probe": "stack(1, 1)",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `stack` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "startswith",
+   "sql_name": "startswith",
+   "status": "missing",
+   "probe": "startswith()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `startswith` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "std",
+   "sql_name": "std",
+   "status": "resolved",
+   "probe": "std(1)"
+  },
+  {
+   "name": "stddev",
+   "sql_name": "stddev",
+   "status": "resolved",
+   "probe": "stddev(1)"
+  },
+  {
+   "name": "stddev_pop",
+   "sql_name": "stddev_pop",
+   "status": "resolved",
+   "probe": "stddev_pop(1)"
+  },
+  {
+   "name": "stddev_samp",
+   "sql_name": "stddev_samp",
+   "status": "resolved",
+   "probe": "stddev_samp(1)"
+  },
+  {
+   "name": "str_to_map",
+   "sql_name": "str_to_map",
+   "status": "resolved",
+   "probe": "str_to_map('a:1')"
+  },
+  {
+   "name": "string_agg",
+   "sql_name": "string_agg",
+   "status": "resolved",
+   "probe": "string_agg(1, 1)"
+  },
+  {
+   "name": "string_agg_distinct",
+   "sql_name": "string_agg_distinct",
+   "status": "missing",
+   "probe": "string_agg_distinct()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `string_agg_distinct` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "struct",
+   "sql_name": "struct",
+   "status": "resolved",
+   "probe": "struct(1)"
+  },
+  {
+   "name": "substr",
+   "sql_name": "substr",
+   "status": "resolved",
+   "probe": "substr('a', 1)"
+  },
+  {
+   "name": "substring",
+   "sql_name": "substring",
+   "status": "resolved",
+   "probe": "substring('a', 1)"
+  },
+  {
+   "name": "substring_index",
+   "sql_name": "substring_index",
+   "status": "resolved",
+   "probe": "substring_index(1, 1, 1)"
+  },
+  {
+   "name": "sum",
+   "sql_name": "sum",
+   "status": "resolved",
+   "probe": "sum(1)"
+  },
+  {
+   "name": "sum_distinct",
+   "sql_name": "sum",
+   "status": "resolved",
+   "probe": "sum(1)"
+  },
+  {
+   "name": "tan",
+   "sql_name": "tan",
+   "status": "resolved",
+   "probe": "tan(1)"
+  },
+  {
+   "name": "tanh",
+   "sql_name": "tanh",
+   "status": "resolved",
+   "probe": "tanh(1)"
+  },
+  {
+   "name": "theta_difference",
+   "sql_name": "theta_difference",
+   "status": "missing",
+   "probe": "theta_difference()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `theta_difference` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "theta_intersection",
+   "sql_name": "theta_intersection",
+   "status": "missing",
+   "probe": "theta_intersection()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `theta_intersection` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "theta_intersection_agg",
+   "sql_name": "theta_intersection_agg",
+   "status": "missing",
+   "probe": "theta_intersection_agg()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `theta_intersection_agg` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "theta_sketch_agg",
+   "sql_name": "theta_sketch_agg",
+   "status": "missing",
+   "probe": "theta_sketch_agg()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `theta_sketch_agg` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "theta_sketch_estimate",
+   "sql_name": "theta_sketch_estimate",
+   "status": "missing",
+   "probe": "theta_sketch_estimate()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `theta_sketch_estimate` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "theta_union",
+   "sql_name": "theta_union",
+   "status": "missing",
+   "probe": "theta_union()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `theta_union` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "theta_union_agg",
+   "sql_name": "theta_union_agg",
+   "status": "missing",
+   "probe": "theta_union_agg()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `theta_union_agg` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "time_bucket",
+   "sql_name": "time_bucket",
+   "status": "missing",
+   "probe": "time_bucket()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `time_bucket` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "time_diff",
+   "sql_name": "time_diff",
+   "status": "missing",
+   "probe": "time_diff()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `time_diff` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "time_from_micros",
+   "sql_name": "time_from_micros",
+   "status": "missing",
+   "probe": "time_from_micros()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `time_from_micros` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "time_from_millis",
+   "sql_name": "time_from_millis",
+   "status": "missing",
+   "probe": "time_from_millis()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `time_from_millis` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "time_from_seconds",
+   "sql_name": "time_from_seconds",
+   "status": "missing",
+   "probe": "time_from_seconds()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `time_from_seconds` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "time_to_micros",
+   "sql_name": "time_to_micros",
+   "status": "missing",
+   "probe": "time_to_micros()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `time_to_micros` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "time_to_millis",
+   "sql_name": "time_to_millis",
+   "status": "missing",
+   "probe": "time_to_millis()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `time_to_millis` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "time_to_seconds",
+   "sql_name": "time_to_seconds",
+   "status": "missing",
+   "probe": "time_to_seconds()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `time_to_seconds` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "time_trunc",
+   "sql_name": "time_trunc",
+   "status": "arity",
+   "probe": "time_trunc()",
+   "error": "Function 'time_trunc' expects 2 arguments but received 3. No function matches the given name and argument types 'time_trunc(Utf8, Utf8, Utf8)'. You might need to add explicit type casts."
+  },
+  {
+   "name": "timestamp_add",
+   "sql_name": "timestamp_add",
+   "status": "missing",
+   "probe": "timestamp_add()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `timestamp_add` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "timestamp_diff",
+   "sql_name": "timestamp_diff",
+   "status": "missing",
+   "probe": "timestamp_diff()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `timestamp_diff` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "timestamp_micros",
+   "sql_name": "timestamp_micros",
+   "status": "missing",
+   "probe": "timestamp_micros()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `timestamp_micros` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "timestamp_millis",
+   "sql_name": "timestamp_millis",
+   "status": "missing",
+   "probe": "timestamp_millis()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `timestamp_millis` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "timestamp_nanos",
+   "sql_name": "timestamp_nanos",
+   "status": "missing",
+   "probe": "timestamp_nanos()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `timestamp_nanos` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "timestamp_seconds",
+   "sql_name": "timestamp_seconds",
+   "status": "missing",
+   "probe": "timestamp_seconds()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `timestamp_seconds` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "to_base32",
+   "sql_name": "to_base32",
+   "status": "missing",
+   "probe": "to_base32()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `to_base32` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "to_binary",
+   "sql_name": "to_binary",
+   "status": "missing",
+   "probe": "to_binary()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `to_binary` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "to_char",
+   "sql_name": "to_char",
+   "status": "resolved",
+   "probe": "to_char('a', 'a')"
+  },
+  {
+   "name": "to_csv",
+   "sql_name": "to_csv",
+   "status": "missing",
+   "probe": "to_csv(named_struct('a', 1))",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `to_csv` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "to_date",
+   "sql_name": "to_date",
+   "status": "resolved",
+   "probe": "to_date('2024-01-01')"
+  },
+  {
+   "name": "to_json",
+   "sql_name": "to_json",
+   "status": "missing",
+   "probe": "to_json(named_struct('a', 1))",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `to_json` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "to_number",
+   "sql_name": "to_number",
+   "status": "missing",
+   "probe": "to_number('1', '9')",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `to_number` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "to_time",
+   "sql_name": "to_time",
+   "status": "arity",
+   "probe": "to_time()",
+   "error": "cast Time64(Nanosecond) to Spark data type"
+  },
+  {
+   "name": "to_timestamp",
+   "sql_name": "to_timestamp",
+   "status": "arity",
+   "probe": "to_timestamp('2024-01-01')",
+   "error": "cast Timestamp(Nanosecond, Some(\"Europe/Dublin\")) to Spark data type"
+  },
+  {
+   "name": "to_timestamp_ltz",
+   "sql_name": "to_timestamp_ltz",
+   "status": "missing",
+   "probe": "to_timestamp_ltz()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `to_timestamp_ltz` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "to_timestamp_ntz",
+   "sql_name": "to_timestamp_ntz",
+   "status": "missing",
+   "probe": "to_timestamp_ntz()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `to_timestamp_ntz` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "to_unix_timestamp",
+   "sql_name": "to_unix_timestamp",
+   "status": "missing",
+   "probe": "to_unix_timestamp()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `to_unix_timestamp` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "to_utc_timestamp",
+   "sql_name": "to_utc_timestamp",
+   "status": "resolved",
+   "probe": "to_utc_timestamp(TIMESTAMP'2024-01-01 00:00:00', 'UTC')"
+  },
+  {
+   "name": "to_varchar",
+   "sql_name": "to_varchar",
+   "status": "missing",
+   "probe": "to_varchar(1, '9')",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `to_varchar` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "to_variant_object",
+   "sql_name": "to_variant_object",
+   "status": "missing",
+   "probe": "to_variant_object()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `to_variant_object` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "to_xml",
+   "sql_name": "to_xml",
+   "status": "missing",
+   "probe": "to_xml(named_struct('a', 1))",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `to_xml` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "transform",
+   "sql_name": "transform",
+   "status": "missing",
+   "probe": "transform(array(1), x -> x)",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `transform` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "transform_keys",
+   "sql_name": "transform_keys",
+   "status": "missing",
+   "probe": "transform_keys(map('a', 1), (k, v) -> k)",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `transform_keys` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "transform_values",
+   "sql_name": "transform_values",
+   "status": "missing",
+   "probe": "transform_values(map('a', 1), (k, v) -> v)",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `transform_values` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "translate",
+   "sql_name": "translate",
+   "status": "resolved",
+   "probe": "translate('a', 1, 'a')"
+  },
+  {
+   "name": "trim",
+   "sql_name": "trim",
+   "status": "resolved",
+   "probe": "trim('a')"
+  },
+  {
+   "name": "trunc",
+   "sql_name": "trunc",
+   "status": "resolved",
+   "probe": "trunc(DATE'2024-01-01', 'MM')"
+  },
+  {
+   "name": "try_add",
+   "sql_name": "try_add",
+   "status": "missing",
+   "probe": "try_add()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `try_add` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "try_aes_decrypt",
+   "sql_name": "try_aes_decrypt",
+   "status": "missing",
+   "probe": "try_aes_decrypt(unhex('00'), '0000111122223333')",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `try_aes_decrypt` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "try_avg",
+   "sql_name": "try_avg",
+   "status": "missing",
+   "probe": "try_avg()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `try_avg` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "try_divide",
+   "sql_name": "try_divide",
+   "status": "missing",
+   "probe": "try_divide()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `try_divide` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "try_element_at",
+   "sql_name": "try_element_at",
+   "status": "missing",
+   "probe": "try_element_at()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `try_element_at` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "try_make_interval",
+   "sql_name": "try_make_interval",
+   "status": "missing",
+   "probe": "try_make_interval()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `try_make_interval` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "try_make_timestamp",
+   "sql_name": "try_make_timestamp",
+   "status": "missing",
+   "probe": "try_make_timestamp()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `try_make_timestamp` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "try_make_timestamp_ltz",
+   "sql_name": "try_make_timestamp_ltz",
+   "status": "missing",
+   "probe": "try_make_timestamp_ltz()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `try_make_timestamp_ltz` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "try_make_timestamp_ntz",
+   "sql_name": "try_make_timestamp_ntz",
+   "status": "missing",
+   "probe": "try_make_timestamp_ntz()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `try_make_timestamp_ntz` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "try_mod",
+   "sql_name": "try_mod",
+   "status": "missing",
+   "probe": "try_mod()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `try_mod` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "try_multiply",
+   "sql_name": "try_multiply",
+   "status": "missing",
+   "probe": "try_multiply()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `try_multiply` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "try_parse_json",
+   "sql_name": "try_parse_json",
+   "status": "missing",
+   "probe": "try_parse_json()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `try_parse_json` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "try_parse_url",
+   "sql_name": "try_parse_url",
+   "status": "resolved",
+   "probe": "try_parse_url('http://a/b', 'HOST')"
+  },
+  {
+   "name": "try_reflect",
+   "sql_name": "try_reflect",
+   "status": "missing",
+   "probe": "try_reflect('java.util.UUID', 'randomUUID')",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `try_reflect` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "try_subtract",
+   "sql_name": "try_subtract",
+   "status": "missing",
+   "probe": "try_subtract()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `try_subtract` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "try_sum",
+   "sql_name": "try_sum",
+   "status": "resolved",
+   "probe": "try_sum(1)"
+  },
+  {
+   "name": "try_to_binary",
+   "sql_name": "try_to_binary",
+   "status": "missing",
+   "probe": "try_to_binary()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `try_to_binary` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "try_to_date",
+   "sql_name": "try_to_date",
+   "status": "missing",
+   "probe": "try_to_date()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `try_to_date` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "try_to_number",
+   "sql_name": "try_to_number",
+   "status": "missing",
+   "probe": "try_to_number('1', '9')",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `try_to_number` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "try_to_time",
+   "sql_name": "try_to_time",
+   "status": "missing",
+   "probe": "try_to_time()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `try_to_time` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "try_to_timestamp",
+   "sql_name": "try_to_timestamp",
+   "status": "missing",
+   "probe": "try_to_timestamp()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `try_to_timestamp` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "try_url_decode",
+   "sql_name": "try_url_decode",
+   "status": "resolved",
+   "probe": "try_url_decode('a')"
+  },
+  {
+   "name": "try_validate_utf8",
+   "sql_name": "try_validate_utf8",
+   "status": "missing",
+   "probe": "try_validate_utf8()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `try_validate_utf8` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "try_variant_array_append",
+   "sql_name": "try_variant_array_append",
+   "status": "missing",
+   "probe": "try_variant_array_append()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `try_variant_array_append` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "try_variant_get",
+   "sql_name": "try_variant_get",
+   "status": "missing",
+   "probe": "try_variant_get()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `try_variant_get` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "try_variant_insert",
+   "sql_name": "try_variant_insert",
+   "status": "missing",
+   "probe": "try_variant_insert()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `try_variant_insert` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "try_variant_set",
+   "sql_name": "try_variant_set",
+   "status": "missing",
+   "probe": "try_variant_set()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `try_variant_set` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "tuple_difference_double",
+   "sql_name": "tuple_difference_double",
+   "status": "missing",
+   "probe": "tuple_difference_double()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `tuple_difference_double` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "tuple_difference_integer",
+   "sql_name": "tuple_difference_integer",
+   "status": "missing",
+   "probe": "tuple_difference_integer()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `tuple_difference_integer` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "tuple_difference_theta_double",
+   "sql_name": "tuple_difference_theta_double",
+   "status": "missing",
+   "probe": "tuple_difference_theta_double()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `tuple_difference_theta_double` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "tuple_difference_theta_integer",
+   "sql_name": "tuple_difference_theta_integer",
+   "status": "missing",
+   "probe": "tuple_difference_theta_integer()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `tuple_difference_theta_integer` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "tuple_intersection_agg_double",
+   "sql_name": "tuple_intersection_agg_double",
+   "status": "missing",
+   "probe": "tuple_intersection_agg_double()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `tuple_intersection_agg_double` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "tuple_intersection_agg_integer",
+   "sql_name": "tuple_intersection_agg_integer",
+   "status": "missing",
+   "probe": "tuple_intersection_agg_integer()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `tuple_intersection_agg_integer` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "tuple_intersection_double",
+   "sql_name": "tuple_intersection_double",
+   "status": "missing",
+   "probe": "tuple_intersection_double()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `tuple_intersection_double` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "tuple_intersection_integer",
+   "sql_name": "tuple_intersection_integer",
+   "status": "missing",
+   "probe": "tuple_intersection_integer()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `tuple_intersection_integer` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "tuple_intersection_theta_double",
+   "sql_name": "tuple_intersection_theta_double",
+   "status": "missing",
+   "probe": "tuple_intersection_theta_double()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `tuple_intersection_theta_double` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "tuple_intersection_theta_integer",
+   "sql_name": "tuple_intersection_theta_integer",
+   "status": "missing",
+   "probe": "tuple_intersection_theta_integer()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `tuple_intersection_theta_integer` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "tuple_sketch_agg_double",
+   "sql_name": "tuple_sketch_agg_double",
+   "status": "missing",
+   "probe": "tuple_sketch_agg_double()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `tuple_sketch_agg_double` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "tuple_sketch_agg_integer",
+   "sql_name": "tuple_sketch_agg_integer",
+   "status": "missing",
+   "probe": "tuple_sketch_agg_integer()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `tuple_sketch_agg_integer` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "tuple_sketch_estimate_double",
+   "sql_name": "tuple_sketch_estimate_double",
+   "status": "missing",
+   "probe": "tuple_sketch_estimate_double()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `tuple_sketch_estimate_double` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "tuple_sketch_estimate_integer",
+   "sql_name": "tuple_sketch_estimate_integer",
+   "status": "missing",
+   "probe": "tuple_sketch_estimate_integer()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `tuple_sketch_estimate_integer` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "tuple_sketch_summary_double",
+   "sql_name": "tuple_sketch_summary_double",
+   "status": "missing",
+   "probe": "tuple_sketch_summary_double()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `tuple_sketch_summary_double` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "tuple_sketch_summary_integer",
+   "sql_name": "tuple_sketch_summary_integer",
+   "status": "missing",
+   "probe": "tuple_sketch_summary_integer()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `tuple_sketch_summary_integer` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "tuple_sketch_theta_double",
+   "sql_name": "tuple_sketch_theta_double",
+   "status": "missing",
+   "probe": "tuple_sketch_theta_double()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `tuple_sketch_theta_double` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "tuple_sketch_theta_integer",
+   "sql_name": "tuple_sketch_theta_integer",
+   "status": "missing",
+   "probe": "tuple_sketch_theta_integer()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `tuple_sketch_theta_integer` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "tuple_union_agg_double",
+   "sql_name": "tuple_union_agg_double",
+   "status": "missing",
+   "probe": "tuple_union_agg_double()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `tuple_union_agg_double` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "tuple_union_agg_integer",
+   "sql_name": "tuple_union_agg_integer",
+   "status": "missing",
+   "probe": "tuple_union_agg_integer()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `tuple_union_agg_integer` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "tuple_union_double",
+   "sql_name": "tuple_union_double",
+   "status": "missing",
+   "probe": "tuple_union_double()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `tuple_union_double` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "tuple_union_integer",
+   "sql_name": "tuple_union_integer",
+   "status": "missing",
+   "probe": "tuple_union_integer()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `tuple_union_integer` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "tuple_union_theta_double",
+   "sql_name": "tuple_union_theta_double",
+   "status": "missing",
+   "probe": "tuple_union_theta_double()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `tuple_union_theta_double` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "tuple_union_theta_integer",
+   "sql_name": "tuple_union_theta_integer",
+   "status": "missing",
+   "probe": "tuple_union_theta_integer()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `tuple_union_theta_integer` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "typeof",
+   "sql_name": "typeof",
+   "status": "resolved",
+   "probe": "typeof(1)"
+  },
+  {
+   "name": "ucase",
+   "sql_name": "ucase",
+   "status": "resolved",
+   "probe": "ucase('a')"
+  },
+  {
+   "name": "unbase64",
+   "sql_name": "unbase64",
+   "status": "resolved",
+   "probe": "unbase64('a')"
+  },
+  {
+   "name": "unhex",
+   "sql_name": "unhex",
+   "status": "resolved",
+   "probe": "unhex('a')"
+  },
+  {
+   "name": "uniform",
+   "sql_name": "uniform",
+   "status": "missing",
+   "probe": "uniform()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `uniform` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "unix_date",
+   "sql_name": "unix_date",
+   "status": "resolved",
+   "probe": "unix_date(DATE'2024-01-01')"
+  },
+  {
+   "name": "unix_micros",
+   "sql_name": "unix_micros",
+   "status": "arity",
+   "probe": "unix_micros()",
+   "error": "Function 'unix_micros' expects 1 arguments but received 3. No function matches the given name and argument types 'unix_micros(Utf8, Utf8, Utf8)'. You might need to add explicit type casts."
+  },
+  {
+   "name": "unix_millis",
+   "sql_name": "unix_millis",
+   "status": "arity",
+   "probe": "unix_millis()",
+   "error": "Function 'unix_millis' expects 1 arguments but received 3. No function matches the given name and argument types 'unix_millis(Utf8, Utf8, Utf8)'. You might need to add explicit type casts."
+  },
+  {
+   "name": "unix_nanos",
+   "sql_name": "unix_nanos",
+   "status": "missing",
+   "probe": "unix_nanos()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `unix_nanos` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "unix_seconds",
+   "sql_name": "unix_seconds",
+   "status": "arity",
+   "probe": "unix_seconds()",
+   "error": "Function 'unix_seconds' expects 1 arguments but received 3. No function matches the given name and argument types 'unix_seconds(Utf8, Utf8, Utf8)'. You might need to add explicit type casts."
+  },
+  {
+   "name": "unix_timestamp",
+   "sql_name": "unix_timestamp",
+   "status": "missing",
+   "probe": "unix_timestamp()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `unix_timestamp` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "upper",
+   "sql_name": "upper",
+   "status": "resolved",
+   "probe": "upper('a')"
+  },
+  {
+   "name": "url_decode",
+   "sql_name": "url_decode",
+   "status": "resolved",
+   "probe": "url_decode('a')"
+  },
+  {
+   "name": "url_encode",
+   "sql_name": "url_encode",
+   "status": "resolved",
+   "probe": "url_encode('a')"
+  },
+  {
+   "name": "user",
+   "sql_name": "user",
+   "status": "resolved",
+   "probe": "user()"
+  },
+  {
+   "name": "validate_utf8",
+   "sql_name": "validate_utf8",
+   "status": "missing",
+   "probe": "validate_utf8()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `validate_utf8` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "var_pop",
+   "sql_name": "var_pop",
+   "status": "resolved",
+   "probe": "var_pop(1)"
+  },
+  {
+   "name": "var_samp",
+   "sql_name": "var_samp",
+   "status": "resolved",
+   "probe": "var_samp(1)"
+  },
+  {
+   "name": "variance",
+   "sql_name": "variance",
+   "status": "resolved",
+   "probe": "variance(1)"
+  },
+  {
+   "name": "variant_array_append",
+   "sql_name": "variant_array_append",
+   "status": "missing",
+   "probe": "variant_array_append()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `variant_array_append` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "variant_delete",
+   "sql_name": "variant_delete",
+   "status": "missing",
+   "probe": "variant_delete()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `variant_delete` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "variant_get",
+   "sql_name": "variant_get",
+   "status": "missing",
+   "probe": "variant_get()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `variant_get` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "variant_insert",
+   "sql_name": "variant_insert",
+   "status": "missing",
+   "probe": "variant_insert()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `variant_insert` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "variant_set",
+   "sql_name": "variant_set",
+   "status": "missing",
+   "probe": "variant_set()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `variant_set` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "variant_strip_nulls",
+   "sql_name": "variant_strip_nulls",
+   "status": "missing",
+   "probe": "variant_strip_nulls()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `variant_strip_nulls` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "vector_avg",
+   "sql_name": "vector_avg",
+   "status": "missing",
+   "probe": "vector_avg()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `vector_avg` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "vector_cosine_similarity",
+   "sql_name": "vector_cosine_similarity",
+   "status": "missing",
+   "probe": "vector_cosine_similarity()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `vector_cosine_similarity` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "vector_inner_product",
+   "sql_name": "vector_inner_product",
+   "status": "missing",
+   "probe": "vector_inner_product()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `vector_inner_product` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "vector_l2_distance",
+   "sql_name": "vector_l2_distance",
+   "status": "missing",
+   "probe": "vector_l2_distance()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `vector_l2_distance` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "vector_norm",
+   "sql_name": "vector_norm",
+   "status": "missing",
+   "probe": "vector_norm()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `vector_norm` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "vector_normalize",
+   "sql_name": "vector_normalize",
+   "status": "missing",
+   "probe": "vector_normalize()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `vector_normalize` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "vector_sum",
+   "sql_name": "vector_sum",
+   "status": "missing",
+   "probe": "vector_sum()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `vector_sum` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "version",
+   "sql_name": "version",
+   "status": "resolved",
+   "probe": "version()"
+  },
+  {
+   "name": "weekday",
+   "sql_name": "weekday",
+   "status": "resolved",
+   "probe": "weekday(DATE'2024-01-01')"
+  },
+  {
+   "name": "weekofyear",
+   "sql_name": "weekofyear",
+   "status": "missing",
+   "probe": "weekofyear()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `weekofyear` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "width_bucket",
+   "sql_name": "width_bucket",
+   "status": "arity",
+   "probe": "width_bucket()",
+   "error": "Internal error: Function 'width_bucket' failed to match any signature, errors: Error during planning: Function 'width_bucket' expects 4 arguments but received 3,Error during planning: Function 'width_bucket' expects 4 arguments but received 3,Error during planning: Function 'width_bucket' expects 4 "
+  },
+  {
+   "name": "window",
+   "sql_name": "window",
+   "status": "missing",
+   "probe": "window(TIMESTAMP'2024-01-01 00:00:00', '5 minutes')",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `window` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "window_time",
+   "sql_name": "window_time",
+   "status": "missing",
+   "probe": "SELECT window_time() OVER (ORDER BY 1)",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `window_time` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "xpath",
+   "sql_name": "xpath",
+   "status": "missing",
+   "probe": "xpath()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `xpath` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "xpath_boolean",
+   "sql_name": "xpath_boolean",
+   "status": "missing",
+   "probe": "xpath_boolean()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `xpath_boolean` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "xpath_double",
+   "sql_name": "xpath_double",
+   "status": "missing",
+   "probe": "xpath_double()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `xpath_double` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "xpath_float",
+   "sql_name": "xpath_float",
+   "status": "missing",
+   "probe": "xpath_float()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `xpath_float` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "xpath_int",
+   "sql_name": "xpath_int",
+   "status": "missing",
+   "probe": "xpath_int()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `xpath_int` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "xpath_long",
+   "sql_name": "xpath_long",
+   "status": "missing",
+   "probe": "xpath_long()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `xpath_long` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "xpath_number",
+   "sql_name": "xpath_number",
+   "status": "missing",
+   "probe": "xpath_number()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `xpath_number` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "xpath_short",
+   "sql_name": "xpath_short",
+   "status": "missing",
+   "probe": "xpath_short()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `xpath_short` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "xpath_string",
+   "sql_name": "xpath_string",
+   "status": "missing",
+   "probe": "xpath_string()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `xpath_string` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "xxhash64",
+   "sql_name": "xxhash64",
+   "status": "resolved",
+   "probe": "xxhash64(1)"
+  },
+  {
+   "name": "year",
+   "sql_name": "year",
+   "status": "missing",
+   "probe": "year()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `year` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "zeroifnull",
+   "sql_name": "zeroifnull",
+   "status": "missing",
+   "probe": "zeroifnull()",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `zeroifnull` on search path [`system`.`builtin`, `system`.`session`]."
+  },
+  {
+   "name": "zip_with",
+   "sql_name": "zip_with",
+   "status": "missing",
+   "probe": "zip_with(array(1), array(2), (x, y) -> x + y)",
+   "error": "[UNRESOLVED_ROUTINE] Cannot resolve routine `zip_with` on search path [`system`.`builtin`, `system`.`session`]."
+  }
+ ],
+ "server_functions": [
+  "abs",
+  "acos",
+  "acosh",
+  "add_months",
+  "any_value",
+  "approx_distinct",
+  "approx_median",
+  "approx_percentile_cont",
+  "approx_percentile_cont_with_weight",
+  "array",
+  "array_add",
+  "array_agg",
+  "array_any_value",
+  "array_append",
+  "array_avg",
+  "array_cat",
+  "array_compact",
+  "array_concat",
+  "array_contains",
+  "array_dims",
+  "array_distance",
+  "array_distinct",
+  "array_element",
+  "array_empty",
+  "array_except",
+  "array_extract",
+  "array_has",
+  "array_has_all",
+  "array_has_any",
+  "array_indexof",
+  "array_intersect",
+  "array_join",
+  "array_length",
+  "array_max",
+  "array_min",
+  "array_ndims",
+  "array_normalize",
+  "array_pop_back",
+  "array_pop_front",
+  "array_position",
+  "array_positions",
+  "array_prepend",
+  "array_product",
+  "array_push_back",
+  "array_push_front",
+  "array_remove",
+  "array_remove_all",
+  "array_remove_n",
+  "array_repeat",
+  "array_replace",
+  "array_replace_all",
+  "array_replace_n",
+  "array_resize",
+  "array_reverse",
+  "array_scale",
+  "array_slice",
+  "array_sort",
+  "array_subtract",
+  "array_sum",
+  "array_to_string",
+  "array_union",
+  "arrays_overlap",
+  "arrays_zip",
+  "arrow_cast",
+  "arrow_field",
+  "arrow_metadata",
+  "arrow_try_cast",
+  "arrow_typeof",
+  "ascii",
+  "asin",
+  "asinh",
+  "atan",
+  "atan2",
+  "atanh",
+  "avg",
+  "base64",
+  "bin",
+  "bit_and",
+  "bit_count",
+  "bit_get",
+  "bit_length",
+  "bit_or",
+  "bit_xor",
+  "bitmap_bit_position",
+  "bitmap_bucket_number",
+  "bitmap_count",
+  "bitwise_not",
+  "bool_and",
+  "bool_or",
+  "btrim",
+  "cardinality",
+  "cast_to_type",
+  "cbrt",
+  "ceil",
+  "ceiling",
+  "char",
+  "char_length",
+  "character_length",
+  "chr",
+  "coalesce",
+  "collect_list",
+  "collect_set",
+  "concat",
+  "concat_ws",
+  "contains",
+  "corr",
+  "cos",
+  "cosh",
+  "cosine_distance",
+  "cot",
+  "count",
+  "covar",
+  "covar_pop",
+  "covar_samp",
+  "crc32",
+  "csc",
+  "cume_dist",
+  "current_date",
+  "current_time",
+  "current_timestamp",
+  "date_add",
+  "date_bin",
+  "date_diff",
+  "date_format",
+  "date_part",
+  "date_sub",
+  "date_trunc",
+  "dateadd",
+  "datediff",
+  "datepart",
+  "datetrunc",
+  "decode",
+  "degrees",
+  "dense_rank",
+  "digest",
+  "dot_product",
+  "element_at",
+  "elt",
+  "empty",
+  "encode",
+  "ends_with",
+  "exp",
+  "expm1",
+  "factorial",
+  "file_row_index",
+  "find_in_set",
+  "first_value",
+  "flatten",
+  "floor",
+  "format_string",
+  "from_unixtime",
+  "from_utc_timestamp",
+  "gcd",
+  "generate_series",
+  "get_field",
+  "getbit",
+  "greatest",
+  "grouping",
+  "hex",
+  "hour",
+  "hypot",
+  "if",
+  "ifnull",
+  "ilike",
+  "initcap",
+  "inner_product",
+  "input_file_name",
+  "instr",
+  "is_valid_utf8",
+  "isnan",
+  "iszero",
+  "json_tuple",
+  "lag",
+  "last_day",
+  "last_value",
+  "lcm",
+  "lead",
+  "least",
+  "left",
+  "len",
+  "length",
+  "levenshtein",
+  "like",
+  "list_add",
+  "list_any_value",
+  "list_append",
+  "list_avg",
+  "list_cat",
+  "list_compact",
+  "list_concat",
+  "list_contains",
+  "list_dims",
+  "list_distance",
+  "list_distinct",
+  "list_element",
+  "list_empty",
+  "list_except",
+  "list_extract",
+  "list_has",
+  "list_has_all",
+  "list_has_any",
+  "list_indexof",
+  "list_intersect",
+  "list_join",
+  "list_length",
+  "list_max",
+  "list_ndims",
+  "list_normalize",
+  "list_pop_back",
+  "list_pop_front",
+  "list_position",
+  "list_positions",
+  "list_prepend",
+  "list_product",
+  "list_push_back",
+  "list_push_front",
+  "list_remove",
+  "list_remove_all",
+  "list_remove_n",
+  "list_repeat",
+  "list_replace",
+  "list_replace_all",
+  "list_replace_n",
+  "list_resize",
+  "list_reverse",
+  "list_scale",
+  "list_slice",
+  "list_sort",
+  "list_subtract",
+  "list_sum",
+  "list_to_string",
+  "list_union",
+  "list_zip",
+  "ln",
+  "log",
+  "log10",
+  "log2",
+  "lower",
+  "lpad",
+  "ltrim",
+  "luhn_check",
+  "make_array",
+  "make_date",
+  "make_dt_interval",
+  "make_interval",
+  "make_list",
+  "make_time",
+  "make_valid_utf8",
+  "map",
+  "map_entries",
+  "map_extract",
+  "map_from_arrays",
+  "map_from_entries",
+  "map_keys",
+  "map_values",
+  "max",
+  "md5",
+  "mean",
+  "median",
+  "min",
+  "minute",
+  "mod",
+  "monthname",
+  "named_struct",
+  "nanvl",
+  "negative",
+  "next_day",
+  "now",
+  "nth_value",
+  "ntile",
+  "nullif",
+  "nvl",
+  "nvl2",
+  "octet_length",
+  "overlay",
+  "parse_url",
+  "percent_rank",
+  "percentile_cont",
+  "pi",
+  "pmod",
+  "position",
+  "pow",
+  "power",
+  "printf",
+  "quantile_cont",
+  "quote",
+  "radians",
+  "rand",
+  "random",
+  "range",
+  "rank",
+  "regexp_count",
+  "regexp_instr",
+  "regexp_like",
+  "regexp_match",
+  "regexp_replace",
+  "regr_avgx",
+  "regr_avgy",
+  "regr_count",
+  "regr_intercept",
+  "regr_r2",
+  "regr_slope",
+  "regr_sxx",
+  "regr_sxy",
+  "regr_syy",
+  "repeat",
+  "replace",
+  "reverse",
+  "right",
+  "rint",
+  "round",
+  "row",
+  "row_number",
+  "rpad",
+  "rtrim",
+  "sec",
+  "second",
+  "sha",
+  "sha1",
+  "sha2",
+  "sha224",
+  "sha256",
+  "sha384",
+  "sha512",
+  "shiftleft",
+  "shiftright",
+  "shiftrightunsigned",
+  "shuffle",
+  "signum",
+  "sin",
+  "sinh",
+  "size",
+  "slice",
+  "soundex",
+  "space",
+  "spark_cast",
+  "split_part",
+  "sqrt",
+  "starts_with",
+  "stddev",
+  "stddev_pop",
+  "stddev_samp",
+  "str_to_map",
+  "string_agg",
+  "string_to_array",
+  "string_to_list",
+  "strpos",
+  "struct",
+  "substr",
+  "substr_index",
+  "substring",
+  "substring_index",
+  "sum",
+  "tan",
+  "tanh",
+  "time_trunc",
+  "to_char",
+  "to_date",
+  "to_hex",
+  "to_local_time",
+  "to_time",
+  "to_timestamp",
+  "to_timestamp_micros",
+  "to_timestamp_millis",
+  "to_timestamp_nanos",
+  "to_timestamp_seconds",
+  "to_unixtime",
+  "to_utc_timestamp",
+  "today",
+  "translate",
+  "trim",
+  "trunc",
+  "try_cast_to_type",
+  "try_parse_url",
+  "try_sum",
+  "try_url_decode",
+  "unbase64",
+  "unhex",
+  "union_extract",
+  "union_tag",
+  "unix_date",
+  "unix_micros",
+  "unix_millis",
+  "unix_seconds",
+  "upper",
+  "url_decode",
+  "url_encode",
+  "uuid",
+  "var",
+  "var_pop",
+  "var_population",
+  "var_samp",
+  "var_sample",
+  "version",
+  "weekday",
+  "width_bucket",
+  "with_metadata",
+  "xxhash64"
+ ]
+}

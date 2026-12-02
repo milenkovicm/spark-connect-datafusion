@@ -1,0 +1,104 @@
+[package]
+name = "spark-connect-datafusion"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.98.1"
+license = "Apache-2.0"
+publish = false
+description = "A standalone Spark Connect server that executes Spark plans on a local DataFusion session"
+
+# This crate has its own workspace.
+[workspace]
+members = [".", "sql-macro"]
+resolver = "2"
+
+[lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+dbg_macro = "deny"
+todo = "deny"
+
+[[bin]]
+name = "spark-connect-datafusion"
+path = "src/main.rs"
+
+[dependencies]
+sql_macro = { package = "spark-connect-datafusion-sql-macro", path = "sql-macro" }
+
+datafusion = { version = "56.0.0", default-features = false, features = [
+    "nested_expressions",
+    "crypto_expressions",
+    "datetime_expressions",
+    "encoding_expressions",
+    "regex_expressions",
+    "string_expressions",
+    "unicode_expressions",
+    "compression",
+    "parquet",
+    "avro",
+    "recursive_protection",
+] }
+datafusion-spark = { version = "56.0.0", features = ["core"] }
+arrow = { version = "60.1.0", features = ["chrono-tz", "ipc", "json", "csv", "prettyprint"] }
+arrow-schema = { version = "60.1.0", features = ["serde", "canonical_extension_types"] }
+
+tonic = { version = "0.14.6", features = ["gzip", "zstd", "transport"] }
+tonic-prost = "0.14.6"
+tonic-types = "0.14.6"
+prost = { version = "0.14", features = ["no-recursion-limit"] }
+prost-types = "0.14"
+pbjson = "0.9.0"
+pbjson-types = "0.9.0"
+
+tokio = { version = "1.53.2", features = ["full"] }
+tokio-stream = { version = "0.1.18", features = ["time", "io-util"] }
+futures = "0.3.32"
+async-stream = "0.3.6"
+async-recursion = "1.2.0"
+
+thiserror = "2.0.21"
+log = "0.4.31"
+env_logger = "0.11.12"
+clap = { version = "4.6.10", features = ["derive", "env"] }
+uuid = { version = "1.29.3", features = ["serde", "v4"] }
+serde = { version = "1.0.228", features = ["derive"] }
+serde_json = { version = "1.0.150", features = ["preserve_order", "raw_value"] }
+monostate = "1.0.2"
+regex = "1.13.2"
+lazy_static = "1.5.1"
+phf = { version = "0.14.0", features = ["macros"] }
+chrono = { version = "0.4.44", features = ["serde"] }
+chrono-tz = "0.10.4"
+num_enum = "0.7.6"
+num-traits = "0.2.19"
+half = { version = "2.7.1", features = ["serde", "num-traits", "zerocopy"] }
+iana-time-zone = "0.1.65"
+icu_casemap = "2.2.0"
+chumsky = { version = "0.13.0", default-features = false, features = ["pratt"] }
+either = "1.16.0"
+paste = "1.0.15"
+itertools = "0.15.0"
+glob = "0.3.3"
+num-bigint = "0.5.1"
+comfy-table = "8.0.1"
+html-escape = "0.3.1"
+lexical-core = { version = "1.0.6", default-features = false, features = ["write-integers", "write-floats", "parse-integers", "parse-floats"] }
+
+[build-dependencies]
+prost-build = "0.14"
+tonic-prost-build = "0.14.6"
+pbjson-build = "0.9.0"
+serde = { version = "1.0.228", features = ["derive"] }
+serde_json = "1.0.150"
+syn = "3.0.10"
+quote = "1.0.45"
+prettyplease = "0.3.0"
+regex = "1.12.3"
+
+[dev-dependencies]
+tempfile = "3.27.0"
+
+[profile.release]
+opt-level = 3
+lto = "thin"

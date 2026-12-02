@@ -1,0 +1,431 @@
+{
+  "tests": [
+    {
+      "input": {
+        "query": "SELECT a, b, cume_dist() OVER (PARTITION BY a ORDER BY b) FROM VALUES ('A1', 2), ('A1', 1), ('A2', 3), ('A1', 1) tab(a, b);",
+        "result": [
+          "A1\t1\t0.6666666666666666",
+          "A1\t1\t0.6666666666666666",
+          "A1\t2\t1.0",
+          "A2\t3\t1.0"
+        ],
+        "schema": {
+          "type": "struct",
+          "fields": [
+            {
+              "name": "a",
+              "nullable": false,
+              "type": "string",
+              "metadata": {}
+            },
+            {
+              "name": "b",
+              "nullable": false,
+              "type": "integer",
+              "metadata": {}
+            },
+            {
+              "name": "cume_dist() OVER (PARTITION BY a ORDER BY b ASC NULLS FIRST RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)",
+              "nullable": false,
+              "type": "double",
+              "metadata": {}
+            }
+          ]
+        }
+      },
+      "output": {
+        "success": "ok"
+      }
+    },
+    {
+      "input": {
+        "query": "SELECT a, b, dense_rank(b) OVER (PARTITION BY a ORDER BY b) FROM VALUES ('A1', 2), ('A1', 1), ('A2', 3), ('A1', 1) tab(a, b);",
+        "result": [
+          "A1\t1\t1",
+          "A1\t1\t1",
+          "A1\t2\t2",
+          "A2\t3\t1"
+        ],
+        "schema": {
+          "type": "struct",
+          "fields": [
+            {
+              "name": "a",
+              "nullable": false,
+              "type": "string",
+              "metadata": {}
+            },
+            {
+              "name": "b",
+              "nullable": false,
+              "type": "integer",
+              "metadata": {}
+            },
+            {
+              "name": "DENSE_RANK() OVER (PARTITION BY a ORDER BY b ASC NULLS FIRST ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)",
+              "nullable": false,
+              "type": "integer",
+              "metadata": {}
+            }
+          ]
+        }
+      },
+      "output": {
+        "failure": "error in DataFusion: Error during planning: The function 'dense_rank' expected zero argument but received 1. No function matches the given name and argument types 'dense_rank(Int32)'. You might need to add explicit type casts.\n\tCandidate functions:\n\tdense_rank(NullAry())"
+      }
+    },
+    {
+      "input": {
+        "query": "SELECT a, b, lag(b) OVER (PARTITION BY a ORDER BY b) FROM VALUES ('A1', 2), ('A1', 1), ('A2', 3), ('A1', 1) tab(a, b);",
+        "result": [
+          "A1\t1\tNULL",
+          "A1\t1\t1",
+          "A1\t2\t1",
+          "A2\t3\tNULL"
+        ],
+        "schema": {
+          "type": "struct",
+          "fields": [
+            {
+              "name": "a",
+              "nullable": false,
+              "type": "string",
+              "metadata": {}
+            },
+            {
+              "name": "b",
+              "nullable": false,
+              "type": "integer",
+              "metadata": {}
+            },
+            {
+              "name": "lag(b, 1, NULL) OVER (PARTITION BY a ORDER BY b ASC NULLS FIRST ROWS BETWEEN -1 FOLLOWING AND -1 FOLLOWING)",
+              "nullable": true,
+              "type": "integer",
+              "metadata": {}
+            }
+          ]
+        }
+      },
+      "output": {
+        "success": "ok"
+      }
+    },
+    {
+      "input": {
+        "query": "SELECT a, b, lead(b) OVER (PARTITION BY a ORDER BY b) FROM VALUES ('A1', 2), ('A1', 1), ('A2', 3), ('A1', 1) tab(a, b);",
+        "result": [
+          "A1\t1\t1",
+          "A1\t1\t2",
+          "A1\t2\tNULL",
+          "A2\t3\tNULL"
+        ],
+        "schema": {
+          "type": "struct",
+          "fields": [
+            {
+              "name": "a",
+              "nullable": false,
+              "type": "string",
+              "metadata": {}
+            },
+            {
+              "name": "b",
+              "nullable": false,
+              "type": "integer",
+              "metadata": {}
+            },
+            {
+              "name": "lead(b, 1, NULL) OVER (PARTITION BY a ORDER BY b ASC NULLS FIRST ROWS BETWEEN 1 FOLLOWING AND 1 FOLLOWING)",
+              "nullable": true,
+              "type": "integer",
+              "metadata": {}
+            }
+          ]
+        }
+      },
+      "output": {
+        "success": "ok"
+      }
+    },
+    {
+      "input": {
+        "query": "SELECT a, b, nth_value(b, 2) OVER (PARTITION BY a ORDER BY b) FROM VALUES ('A1', 2), ('A1', 1), ('A2', 3), ('A1', 1) tab(a, b);",
+        "result": [
+          "A1\t1\t1",
+          "A1\t1\t1",
+          "A1\t2\t1",
+          "A2\t3\tNULL"
+        ],
+        "schema": {
+          "type": "struct",
+          "fields": [
+            {
+              "name": "a",
+              "nullable": false,
+              "type": "string",
+              "metadata": {}
+            },
+            {
+              "name": "b",
+              "nullable": false,
+              "type": "integer",
+              "metadata": {}
+            },
+            {
+              "name": "nth_value(b, 2) OVER (PARTITION BY a ORDER BY b ASC NULLS FIRST RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)",
+              "nullable": true,
+              "type": "integer",
+              "metadata": {}
+            }
+          ]
+        }
+      },
+      "output": {
+        "success": "ok"
+      }
+    },
+    {
+      "input": {
+        "query": "SELECT a, b, ntile(2) OVER (PARTITION BY a ORDER BY b) FROM VALUES ('A1', 2), ('A1', 1), ('A2', 3), ('A1', 1) tab(a, b);",
+        "result": [
+          "A1\t1\t1",
+          "A1\t1\t1",
+          "A1\t2\t2",
+          "A2\t3\t1"
+        ],
+        "schema": {
+          "type": "struct",
+          "fields": [
+            {
+              "name": "a",
+              "nullable": false,
+              "type": "string",
+              "metadata": {}
+            },
+            {
+              "name": "b",
+              "nullable": false,
+              "type": "integer",
+              "metadata": {}
+            },
+            {
+              "name": "ntile(2) OVER (PARTITION BY a ORDER BY b ASC NULLS FIRST ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)",
+              "nullable": false,
+              "type": "integer",
+              "metadata": {}
+            }
+          ]
+        }
+      },
+      "output": {
+        "success": "ok"
+      }
+    },
+    {
+      "input": {
+        "query": "SELECT a, b, percent_rank(b) OVER (PARTITION BY a ORDER BY b) FROM VALUES ('A1', 2), ('A1', 1), ('A2', 3), ('A1', 1) tab(a, b);",
+        "result": [
+          "A1\t1\t0.0",
+          "A1\t1\t0.0",
+          "A1\t2\t1.0",
+          "A2\t3\t0.0"
+        ],
+        "schema": {
+          "type": "struct",
+          "fields": [
+            {
+              "name": "a",
+              "nullable": false,
+              "type": "string",
+              "metadata": {}
+            },
+            {
+              "name": "b",
+              "nullable": false,
+              "type": "integer",
+              "metadata": {}
+            },
+            {
+              "name": "PERCENT_RANK() OVER (PARTITION BY a ORDER BY b ASC NULLS FIRST ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)",
+              "nullable": false,
+              "type": "double",
+              "metadata": {}
+            }
+          ]
+        }
+      },
+      "output": {
+        "failure": "error in DataFusion: Error during planning: The function 'percent_rank' expected zero argument but received 1. No function matches the given name and argument types 'percent_rank(Int32)'. You might need to add explicit type casts.\n\tCandidate functions:\n\tpercent_rank(NullAry())"
+      }
+    },
+    {
+      "input": {
+        "query": "SELECT a, b, rank(b) OVER (PARTITION BY a ORDER BY b) FROM VALUES ('A1', 2), ('A1', 1), ('A2', 3), ('A1', 1) tab(a, b);",
+        "result": [
+          "A1\t1\t1",
+          "A1\t1\t1",
+          "A1\t2\t3",
+          "A2\t3\t1"
+        ],
+        "schema": {
+          "type": "struct",
+          "fields": [
+            {
+              "name": "a",
+              "nullable": false,
+              "type": "string",
+              "metadata": {}
+            },
+            {
+              "name": "b",
+              "nullable": false,
+              "type": "integer",
+              "metadata": {}
+            },
+            {
+              "name": "RANK() OVER (PARTITION BY a ORDER BY b ASC NULLS FIRST ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)",
+              "nullable": false,
+              "type": "integer",
+              "metadata": {}
+            }
+          ]
+        }
+      },
+      "output": {
+        "failure": "error in DataFusion: Error during planning: The function 'rank' expected zero argument but received 1. No function matches the given name and argument types 'rank(Int32)'. You might need to add explicit type casts.\n\tCandidate functions:\n\trank(NullAry())"
+      }
+    },
+    {
+      "input": {
+        "query": "SELECT a, b, row_number() OVER (PARTITION BY a ORDER BY b) FROM VALUES ('A1', 2), ('A1', 1), ('A2', 3), ('A1', 1) tab(a, b);",
+        "result": [
+          "A1\t1\t1",
+          "A1\t1\t2",
+          "A1\t2\t3",
+          "A2\t3\t1"
+        ],
+        "schema": {
+          "type": "struct",
+          "fields": [
+            {
+              "name": "a",
+              "nullable": false,
+              "type": "string",
+              "metadata": {}
+            },
+            {
+              "name": "b",
+              "nullable": false,
+              "type": "integer",
+              "metadata": {}
+            },
+            {
+              "name": "row_number() OVER (PARTITION BY a ORDER BY b ASC NULLS FIRST ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)",
+              "nullable": false,
+              "type": "integer",
+              "metadata": {}
+            }
+          ]
+        }
+      },
+      "output": {
+        "success": "ok"
+      }
+    },
+    {
+      "input": {
+        "query": "SELECT m, t, c, counter_diff(c) OVER (PARTITION BY m ORDER BY t) AS diff FROM VALUES ('http_requests', TIMESTAMP_NTZ '2026-01-01 00:00:00', 100), ('http_requests', TIMESTAMP_NTZ '2026-01-01 00:01:00', 200), ('http_requests', TIMESTAMP_NTZ '2026-01-01 00:02:00', 400), ('http_requests', TIMESTAMP_NTZ '2026-01-01 00:03:00', 50), ('http_requests', TIMESTAMP_NTZ '2026-01-01 00:04:00', 100) AS tab(m, t, c) ORDER BY t;",
+        "result": [
+          "http_requests\t2026-01-01 00:00:00\t100\tNULL",
+          "http_requests\t2026-01-01 00:01:00\t200\t100",
+          "http_requests\t2026-01-01 00:02:00\t400\t200",
+          "http_requests\t2026-01-01 00:03:00\t50\tNULL",
+          "http_requests\t2026-01-01 00:04:00\t100\t50"
+        ],
+        "schema": {
+          "type": "struct",
+          "fields": [
+            {
+              "name": "m",
+              "nullable": false,
+              "type": "string",
+              "metadata": {}
+            },
+            {
+              "name": "t",
+              "nullable": false,
+              "type": "timestamp_ntz",
+              "metadata": {}
+            },
+            {
+              "name": "c",
+              "nullable": false,
+              "type": "integer",
+              "metadata": {}
+            },
+            {
+              "name": "diff",
+              "nullable": true,
+              "type": "integer",
+              "metadata": {}
+            }
+          ]
+        }
+      },
+      "output": {
+        "failure": "not supported: unknown window function: counter_diff"
+      }
+    },
+    {
+      "input": {
+        "query": "SELECT m, t, s, c, counter_diff(c, s) OVER (PARTITION BY m ORDER BY t) AS diff FROM VALUES ('http_requests', TIMESTAMP_NTZ '2026-01-01 00:00:00', 100, TIMESTAMP_NTZ '2026-01-01 00:00:00'), ('http_requests', TIMESTAMP_NTZ '2026-01-01 00:01:00', 200, TIMESTAMP_NTZ '2026-01-01 00:00:00'), ('http_requests', TIMESTAMP_NTZ '2026-01-01 00:02:00', 400, TIMESTAMP_NTZ '2026-01-01 00:00:00'), ('http_requests', TIMESTAMP_NTZ '2026-01-01 00:03:00', 500, TIMESTAMP_NTZ '2026-01-01 00:02:15'), ('http_requests', TIMESTAMP_NTZ '2026-01-01 00:04:00', 600, TIMESTAMP_NTZ '2026-01-01 00:02:15') AS tab(m, t, c, s) ORDER BY t;",
+        "result": [
+          "http_requests\t2026-01-01 00:00:00\t2026-01-01 00:00:00\t100\tNULL",
+          "http_requests\t2026-01-01 00:01:00\t2026-01-01 00:00:00\t200\t100",
+          "http_requests\t2026-01-01 00:02:00\t2026-01-01 00:00:00\t400\t200",
+          "http_requests\t2026-01-01 00:03:00\t2026-01-01 00:02:15\t500\tNULL",
+          "http_requests\t2026-01-01 00:04:00\t2026-01-01 00:02:15\t600\t100"
+        ],
+        "schema": {
+          "type": "struct",
+          "fields": [
+            {
+              "name": "m",
+              "nullable": false,
+              "type": "string",
+              "metadata": {}
+            },
+            {
+              "name": "t",
+              "nullable": false,
+              "type": "timestamp_ntz",
+              "metadata": {}
+            },
+            {
+              "name": "s",
+              "nullable": false,
+              "type": "timestamp_ntz",
+              "metadata": {}
+            },
+            {
+              "name": "c",
+              "nullable": false,
+              "type": "integer",
+              "metadata": {}
+            },
+            {
+              "name": "diff",
+              "nullable": true,
+              "type": "integer",
+              "metadata": {}
+            }
+          ]
+        }
+      },
+      "output": {
+        "failure": "not supported: unknown window function: counter_diff"
+      }
+    }
+  ]
+}

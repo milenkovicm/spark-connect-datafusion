@@ -1,0 +1,257 @@
+{
+  "tests": [
+    {
+      "input": "cast(a as TIMESTAMP(7) WITH LOCAL TIME ZONE)",
+      "output": {
+        "failure": "invalid argument: timestamp precision"
+      }
+    },
+    {
+      "input": "cast(a as TIMESTAMP(7) WITHOUT TIME ZONE)",
+      "output": {
+        "failure": "invalid argument: timestamp precision"
+      }
+    },
+    {
+      "input": "cast(a as TIMESTAMP(8) WITH LOCAL TIME ZONE)",
+      "output": {
+        "failure": "invalid argument: timestamp precision"
+      }
+    },
+    {
+      "input": "cast(a as TIMESTAMP(8) WITHOUT TIME ZONE)",
+      "output": {
+        "failure": "invalid argument: timestamp precision"
+      }
+    },
+    {
+      "input": "cast(a as TIMESTAMP(9) WITH LOCAL TIME ZONE)",
+      "output": {
+        "success": {
+          "cast": {
+            "expr": {
+              "unresolvedAttribute": {
+                "name": [
+                  "a"
+                ],
+                "planId": null,
+                "isMetadataColumn": false
+              }
+            },
+            "castToType": {
+              "timestamp": {
+                "timeUnit": "nanosecond",
+                "timestampType": "withLocalTimeZone"
+              }
+            },
+            "rename": true,
+            "isTry": false
+          }
+        }
+      }
+    },
+    {
+      "input": "cast(a as TIMESTAMP(9) WITHOUT TIME ZONE)",
+      "output": {
+        "success": {
+          "cast": {
+            "expr": {
+              "unresolvedAttribute": {
+                "name": [
+                  "a"
+                ],
+                "planId": null,
+                "isMetadataColumn": false
+              }
+            },
+            "castToType": {
+              "timestamp": {
+                "timeUnit": "nanosecond",
+                "timestampType": "withoutTimeZone"
+              }
+            },
+            "rename": true,
+            "isTry": false
+          }
+        }
+      }
+    },
+    {
+      "input": "cast(a as TIMESTAMP_LTZ(7))",
+      "output": {
+        "failure": "invalid argument: timestamp precision"
+      }
+    },
+    {
+      "input": "cast(a as TIMESTAMP_LTZ(8))",
+      "output": {
+        "failure": "invalid argument: timestamp precision"
+      }
+    },
+    {
+      "input": "cast(a as TIMESTAMP_LTZ(9))",
+      "output": {
+        "success": {
+          "cast": {
+            "expr": {
+              "unresolvedAttribute": {
+                "name": [
+                  "a"
+                ],
+                "planId": null,
+                "isMetadataColumn": false
+              }
+            },
+            "castToType": {
+              "timestamp": {
+                "timeUnit": "nanosecond",
+                "timestampType": "withLocalTimeZone"
+              }
+            },
+            "rename": true,
+            "isTry": false
+          }
+        }
+      }
+    },
+    {
+      "input": "cast(a as TIMESTAMP_NTZ(7))",
+      "output": {
+        "failure": "invalid argument: timestamp precision"
+      }
+    },
+    {
+      "input": "cast(a as TIMESTAMP_NTZ(8))",
+      "output": {
+        "failure": "invalid argument: timestamp precision"
+      }
+    },
+    {
+      "input": "cast(a as TIMESTAMP_NTZ(9))",
+      "output": {
+        "success": {
+          "cast": {
+            "expr": {
+              "unresolvedAttribute": {
+                "name": [
+                  "a"
+                ],
+                "planId": null,
+                "isMetadataColumn": false
+              }
+            },
+            "castToType": {
+              "timestamp": {
+                "timeUnit": "nanosecond",
+                "timestampType": "withoutTimeZone"
+              }
+            },
+            "rename": true,
+            "isTry": false
+          }
+        }
+      }
+    },
+    {
+      "input": "cast(a as array<int>)",
+      "output": {
+        "success": {
+          "cast": {
+            "expr": {
+              "unresolvedAttribute": {
+                "name": [
+                  "a"
+                ],
+                "planId": null,
+                "isMetadataColumn": false
+              }
+            },
+            "castToType": {
+              "list": {
+                "dataType": "int32",
+                "nullable": true
+              }
+            },
+            "rename": true,
+            "isTry": false
+          }
+        }
+      }
+    },
+    {
+      "input": "cast(a as int)",
+      "output": {
+        "success": {
+          "cast": {
+            "expr": {
+              "unresolvedAttribute": {
+                "name": [
+                  "a"
+                ],
+                "planId": null,
+                "isMetadataColumn": false
+              }
+            },
+            "castToType": "int32",
+            "rename": true,
+            "isTry": false
+          }
+        }
+      }
+    },
+    {
+      "input": "cast(a as timestamp)",
+      "output": {
+        "success": {
+          "cast": {
+            "expr": {
+              "unresolvedAttribute": {
+                "name": [
+                  "a"
+                ],
+                "planId": null,
+                "isMetadataColumn": false
+              }
+            },
+            "castToType": {
+              "timestamp": {
+                "timeUnit": "microsecond",
+                "timestampType": "configured"
+              }
+            },
+            "rename": true,
+            "isTry": false
+          }
+        }
+      }
+    },
+    {
+      "input": "cast(cast(a as int) as long)",
+      "output": {
+        "success": {
+          "cast": {
+            "expr": {
+              "cast": {
+                "expr": {
+                  "unresolvedAttribute": {
+                    "name": [
+                      "a"
+                    ],
+                    "planId": null,
+                    "isMetadataColumn": false
+                  }
+                },
+                "castToType": "int32",
+                "rename": true,
+                "isTry": false
+              }
+            },
+            "castToType": "int64",
+            "rename": true,
+            "isTry": false
+          }
+        }
+      }
+    }
+  ]
+}
