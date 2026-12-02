@@ -97,6 +97,7 @@ prettyplease = "0.3.0"
 regex = "1.12.3"
 
 [dev-dependencies]
+ballista = { version = "56.0.0", default-features = false }
 tempfile = "3.27.0"
 
 [profile.release]

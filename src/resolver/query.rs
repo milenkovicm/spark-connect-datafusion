@@ -1332,15 +1332,16 @@ impl PlanResolver<'_> {
         if step == 0 {
             return Err(PlanError::invalid("range step must not be zero"));
         }
-        let function = self
-            .ctx
-            .state()
+        let session_state = self.ctx.state();
+        let function = session_state
             .table_functions()
             .get("range")
             .cloned()
             .ok_or_else(|| PlanError::internal("range table function not found"))?;
-        #[expect(deprecated)]
-        let provider = function.create_table_provider(&[lit(start), lit(end), lit(step)])?;
+        let args = [lit(start), lit(end), lit(step)];
+        let provider = function.create_table_provider_with_args(
+            datafusion::catalog::TableFunctionArgs::new(&args, &session_state),
+        )?;
         let name = state.next_alias("range");
         let plan =
             LogicalPlanBuilder::scan(name.as_str(), provider_as_source(provider), None)?.build()?;
@@ -1424,17 +1425,17 @@ impl PlanResolver<'_> {
                     };
                     return self.resolve_range(range, state);
                 }
-                let function = self
-                    .ctx
-                    .state()
+                let session_state = self.ctx.state();
+                let function = session_state
                     .table_functions()
                     .get(&name)
                     .cloned()
                     .ok_or_else(|| {
                         PlanError::analysis(format!("table function not found: {name}"))
                     })?;
-                #[expect(deprecated)]
-                let provider = function.create_table_provider(&args)?;
+                let provider = function.create_table_provider_with_args(
+                    datafusion::catalog::TableFunctionArgs::new(&args, &session_state),
+                )?;
                 Ok(
                     LogicalPlanBuilder::scan(name.as_str(), provider_as_source(provider), None)?
                         .build()?,

@@ -135,6 +135,10 @@ impl CommonErrorCause {
                 }
                 DataFusionError::Shared(e) => Self::build(e.as_ref(), seen),
                 DataFusionError::Ffi(x) => Self::Unknown(x.clone()),
+                // `DataFusionError::SQL` exists only with the DataFusion `sql` feature, which a
+                // dependency such as `ballista` may enable through feature unification.
+                #[allow(unreachable_patterns)]
+                other => Self::Plan(other.to_string()),
             };
         }
 

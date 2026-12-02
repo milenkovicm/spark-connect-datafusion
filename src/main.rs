@@ -45,7 +45,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let args = Args::parse();
 
     let mut builder = tokio::runtime::Builder::new_multi_thread();
-    builder.enable_all().thread_stack_size(WORKER_THREAD_STACK_SIZE);
+    builder
+        .enable_all()
+        .thread_stack_size(WORKER_THREAD_STACK_SIZE);
     if args.worker_threads > 0 {
         builder.worker_threads(args.worker_threads);
     }

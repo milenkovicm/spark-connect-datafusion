@@ -42,6 +42,10 @@ functions). Add to it rather than replacing its config. The hook runs once per S
 `key` gives the user and session ID. See [examples/custom_session.rs](examples/custom_session.rs)
 (`SPARK_VERSION=4.3.0 cargo run --example custom_session -- 15002`).
 
+The same hook can send execution to a [Ballista](https://datafusion.apache.org/ballista/) cluster:
+[examples/ballista_session.rs](examples/ballista_session.rs) upgrades each session state for a
+remote scheduler (`BALLISTA_SCHEDULER=df://localhost:50050 cargo run --example ballista_session -- 15002`).
+
 ## Architecture
 
 ```text

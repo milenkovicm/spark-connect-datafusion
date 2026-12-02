@@ -11,7 +11,7 @@ use datafusion::arrow::datatypes::{DataType, Field, Schema};
 use datafusion::common::Result;
 use datafusion::datasource::MemTable;
 use datafusion::logical_expr::{LogicalPlan, LogicalPlanBuilder};
-use datafusion::prelude::SessionContext;
+use datafusion::prelude::{SessionContext, col, lit};
 
 use crate::common::display::{ArrayFormatter, FormatOptions};
 use crate::common::utils::string::escape_meta_characters;
@@ -258,10 +258,20 @@ pub(crate) async fn show_plan(
 }
 
 /// Returns a plan producing a single string column with the given values.
+///
+/// The values are inlined as a `VALUES` plan rather than scanned from a `MemTable`, so the plan
+/// can also be serialized, e.g. when a Ballista query planner sends it to a remote scheduler.
 pub(crate) fn string_plan(name: &str, values: Vec<String>) -> PlanResult<LogicalPlan> {
-    let schema = Arc::new(Schema::new(vec![Field::new(name, DataType::Utf8, false)]));
-    let batch = RecordBatch::try_new(schema.clone(), vec![Arc::new(StringArray::from(values))])?;
-    batches_plan(schema, vec![batch])
+    if values.is_empty() {
+        let schema = Arc::new(Schema::new(vec![Field::new(name, DataType::Utf8, false)]));
+        let batch =
+            RecordBatch::try_new(schema.clone(), vec![Arc::new(StringArray::from(values))])?;
+        return batches_plan(schema, vec![batch]);
+    }
+    let rows = values.into_iter().map(|v| vec![lit(v)]).collect();
+    Ok(LogicalPlanBuilder::values(rows)?
+        .project(vec![col("column1").alias(name)])?
+        .build()?)
 }
 
 /// Returns a plan that scans the given record batches.
