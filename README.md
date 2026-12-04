@@ -2,9 +2,11 @@
 
 A standalone [Spark Connect](https://spark.apache.org/docs/latest/spark-connect-overview.html) server that turns Spark plans into [DataFusion](https://datafusion.apache.org/) logical plans and runs them in a local DataFusion `SessionContext`.
 
-Parts of it are derived from third-party Apache-2.0 code; see [NOTICE](NOTICE).
+> [!INFO]
+> Parts of this project has been derived from third-party Apache-2.0 code; see [NOTICE](NOTICE).
 
-Should you need production grade spark connect server for datafusion use <https://github.com/lakehq/sail>, this is only for exploration purposes.
+> [!WARNING]
+> Should you need production grade spark connect server for datafusion use <https://github.com/lakehq/sail>, this project is only for exploration purposes.
 
 ## Running
 
