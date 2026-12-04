@@ -31,6 +31,9 @@ jobs:
       # compiling
       - name: Cargo Format Check
         run: cargo fmt --all --check --
+      # prost-build (via build.rs) needs protoc
+      - name: Install protoc
+        run: sudo apt-get update && sudo apt-get install -y protobuf-compiler
         # we use cache if format is correct
       - uses: Swatinem/rust-cache@v2
         with:
