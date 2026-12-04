@@ -274,6 +274,7 @@ fn tpch_child() {
     let n: u32 = n.parse().expect("query number");
     let runtime = tokio::runtime::Builder::new_multi_thread()
         .enable_all()
+        .thread_stack_size(8 * 1024 * 1024)
         .build()
         .unwrap();
     // Spawned so the query runs on a `tokio-rt-worker` thread, as in the server.

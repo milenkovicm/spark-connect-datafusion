@@ -40,6 +40,7 @@ jobs:
           cache-on-failure: true
       - name: Cargo Clippy
         run: cargo clippy --all-targets -- -D warnings
-      # disabling tests until stack overflow with    q02,q08,q20,q22 is fixed
-      # - name: Cargo Test
-      #   run: cargo test -- --nocapture --quiet
+      - name: Cargo Test
+        run: cargo test -- --nocapture --quiet
+        env:
+          RUST_MIN_STACK: 16777216
