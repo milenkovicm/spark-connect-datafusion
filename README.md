@@ -2,7 +2,7 @@
 
 A standalone [Spark Connect](https://spark.apache.org/docs/latest/spark-connect-overview.html) server that turns Spark plans into [DataFusion](https://datafusion.apache.org/) logical plans and runs them in a local DataFusion `SessionContext`.
 
-> [!INFO]
+> [!NOTE]
 > Parts of this project has been derived from third-party Apache-2.0 code; see [NOTICE](NOTICE).
 
 > [!WARNING]
