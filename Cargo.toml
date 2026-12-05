@@ -77,7 +77,7 @@ iana-time-zone = "0.1.65"
 icu_casemap = "2.2.0"
 chumsky = { version = "0.14.2", default-features = false, features = ["pratt"] }
 either = "1.16.0"
-paste = "1.0.15"
+pastey = "0.2.3"
 itertools = "0.15.0"
 glob = "0.3.3"
 num-bigint = "0.5.1"

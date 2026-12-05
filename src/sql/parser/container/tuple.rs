@@ -3,7 +3,7 @@ use std::any::TypeId;
 use chumsky::Parser;
 use chumsky::extra::ParserExtra;
 use chumsky::prelude::Input;
-use paste::paste;
+use pastey::paste;
 
 use crate::sql::parser::options::ParserOptions;
 use crate::sql::parser::tree::{SyntaxDescriptor, SyntaxNode, TreeParser, TreeSyntax, TreeText};
